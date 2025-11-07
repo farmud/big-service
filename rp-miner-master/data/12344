@@ -1,0 +1,27 @@
+s-type2 ---> s-type37
+s-type11 ---> s-type11
+s-type11 ---> s-type46
+s-type11 ---> s-type2
+s-type2 ---> s-type4
+
+s-type11 ---> s-type9
+s-type9 ---> s-type3
+
+s-type13 ---> s-type26
+s-type13 ---> s-type36
+
+s-type15 ---> s-type35
+
+s-type23 ---> s-type4
+s-type19 ---> s-type23
+
+s-type25 ---> s-type31
+
+s-type26 ---> s-type29
+
+s-type29 ---> s-type39
+
+s-type37 ---> s-type38
+
+s-type9 ---> s-type5
+s-type38 ---> s-type9

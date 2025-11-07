@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.dao.mmmodelMapper" >
+  <resultMap id="BaseResultMap" type="com.example.demo.pojo.mmmodel" >
+    <id column="rp_id" property="rpId" jdbcType="VARCHAR" />
+    <id column="sp_id" property="spId" jdbcType="VARCHAR" />
+    <result column="score" property="score" jdbcType="REAL" />
+  </resultMap>
+  <resultMap id="ResultMapWithBLOBs" type="com.example.demo.pojo.mmmodelWithBLOBs" extends="BaseResultMap" >
+    <result column="enc" property="enc" jdbcType="LONGVARCHAR" />
+    <result column="pca" property="pca" jdbcType="LONGVARCHAR" />
+    <result column="model" property="model" jdbcType="LONGVARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    rp_id, sp_id, score
+  </sql>
+  <sql id="Blob_Column_List" >
+    enc, pca, model
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="ResultMapWithBLOBs" parameterType="com.example.demo.pojo.mmmodelKey" >
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from mmmodel
+    where rp_id = #{rpId,jdbcType=VARCHAR}
+      and sp_id = #{spId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="com.example.demo.pojo.mmmodelKey" >
+    delete from mmmodel
+    where rp_id = #{rpId,jdbcType=VARCHAR}
+      and sp_id = #{spId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.example.demo.pojo.mmmodelWithBLOBs" >
+    insert into mmmodel (rp_id, sp_id, score, 
+      enc, pca, model
+      )
+    values (#{rpId,jdbcType=VARCHAR}, #{spId,jdbcType=VARCHAR}, #{score,jdbcType=REAL}, 
+      #{enc,jdbcType=LONGVARCHAR}, #{pca,jdbcType=LONGVARCHAR}, #{model,jdbcType=LONGVARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.example.demo.pojo.mmmodelWithBLOBs" >
+    insert into mmmodel
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="rpId != null" >
+        rp_id,
+      </if>
+      <if test="spId != null" >
+        sp_id,
+      </if>
+      <if test="score != null" >
+        score,
+      </if>
+      <if test="enc != null" >
+        enc,
+      </if>
+      <if test="pca != null" >
+        pca,
+      </if>
+      <if test="model != null" >
+        model,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="rpId != null" >
+        #{rpId,jdbcType=VARCHAR},
+      </if>
+      <if test="spId != null" >
+        #{spId,jdbcType=VARCHAR},
+      </if>
+      <if test="score != null" >
+        #{score,jdbcType=REAL},
+      </if>
+      <if test="enc != null" >
+        #{enc,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="pca != null" >
+        #{pca,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="model != null" >
+        #{model,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.example.demo.pojo.mmmodelWithBLOBs" >
+    update mmmodel
+    <set >
+      <if test="score != null" >
+        score = #{score,jdbcType=REAL},
+      </if>
+      <if test="enc != null" >
+        enc = #{enc,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="pca != null" >
+        pca = #{pca,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="model != null" >
+        model = #{model,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where rp_id = #{rpId,jdbcType=VARCHAR}
+      and sp_id = #{spId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.example.demo.pojo.mmmodelWithBLOBs" >
+    update mmmodel
+    set score = #{score,jdbcType=REAL},
+      enc = #{enc,jdbcType=LONGVARCHAR},
+      pca = #{pca,jdbcType=LONGVARCHAR},
+      model = #{model,jdbcType=LONGVARCHAR}
+    where rp_id = #{rpId,jdbcType=VARCHAR}
+      and sp_id = #{spId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.example.demo.pojo.mmmodel" >
+    update mmmodel
+    set score = #{score,jdbcType=REAL}
+    where rp_id = #{rpId,jdbcType=VARCHAR}
+      and sp_id = #{spId,jdbcType=VARCHAR}
+  </update>
+</mapper>

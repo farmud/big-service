@@ -1,0 +1,52 @@
+
+<div class="modal" ng-controller="KisBpmTextPropertyPopupCtrl">
+    <div class="modal-dialog" style="width:1000px">
+        <div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="close()">&times;</button>
+			    <h3>{{'PROPERTY.PROPERTY.EDIT.TITLE' | translate:property}}</h3>
+			</div>
+			<div class="modal-body">
+				<p><textarea ng-show="(property.key!='oryx-servicetaskclass')&&(property.key!='oryx-formkeydefinition')"auto-focus class="form-control" ng-model="property.value" style="width:70%; height:100%; max-width: 100%; max-height: 100%; min-height: 200px"/></p>
+				<p>
+				    <div ng-show="(property.key=='oryx-servicetaskclass')||(property.key=='oryx-formkeydefinition')">
+				        <!--<br>输入服务ID</br>
+				            <input type="text" ng-model="property.value"
+						        ng-blur="inputBlurred()"
+						        ng-keypress="enterPressed($event)"/>
+				        <br>查询-->
+					<td>服务名称<input type="text" ng-model="serviceName" style="width:150px"/></td>
+					<td>所属领域
+                        <select ng-model="serviceCategory" ng-options="op.categoryName as op.categoryName for op in categories" ng-change="inputBlurred()" style="width:150px"></select>
+                        <!--<input type="text" ng-model="serviceCategory" style="width:150px"/></td><br>-->
+					<td>提供商<input type="text" ng-model="serviceProvider" style="width:150px"/></td><br>
+
+					<td><input type="button" value="查询" ng-click="search($event,x)"></input></td>
+
+				        <table class="table table-bordered">
+							<td>服务名称</td>
+							<td>所属领域</td>
+							<td>提供商</td>
+							<td>服务描述</td>
+							<td>操作</td>
+
+					        <tr ng-repeat="x in names">
+						        <td>{{ x.serviceName }}</td>
+						        <td>{{ getCatelogy(x.categories)}}</td>
+								<td>{{ x.provider.name }}</td>
+								<td>{{ x.textDescription }}</td>
+								<td><input type="button" value="选择" ng-click="select($event,x)"></input></td>
+							</tr>
+						</table>
+				       <!-- <input type="text" ng-model="providerId"/>
+				        <input type="button" value="Search" ng-click="doSearch1($event)"></input>
+				        <select ng-model="property.value" ng-options="op as op for op in options" ng-change="inputBlurred()"></select>
+-->			        </div>
+				</p>
+			</div>
+			<div class="modal-footer">
+				<button ng-click="save()" class="btn btn-primary" translate >ACTION.SAVE</button>
+			</div>
+		</div>
+	</div>
+</div>

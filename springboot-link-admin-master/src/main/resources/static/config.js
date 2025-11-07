@@ -1,0 +1,1 @@
+VUE_APP_BASE_API_URL='http://10.111.1.244:30028/';

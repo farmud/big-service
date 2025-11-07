@@ -1,0 +1,27 @@
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Build output
+target/
+dist/
+
+# Log files
+*.log
+replay_pid*.log
+yarn-error.log
+
+# Local env
+.env
+
+# node_modules
+node_modules/
+
+# Pycache
+__pycache__/
+
+# Sqlite
+*.sqlite3
+

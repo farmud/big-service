@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.dao.SPTPropertyMappingMapper">
+    <resultMap id="BaseResultMap" type="com.example.demo.pojo.SPTPropertyMapping">
+        <id column="spt_id" property="sptId" jdbcType="INTEGER"/>
+        <id column="spt_property_id" property="sptPropertyId" jdbcType="INTEGER"/>
+        <result column="unit" property="unit" jdbcType="VARCHAR"/>
+        <result column="threshold" property="threshold" jdbcType="VARCHAR"/>
+        <result column="is_must" property="isMust" jdbcType="BIT"/>
+        <result column="could_select" property="couldSelect" jdbcType="BIT"/>
+        <result column="could_multi" property="couldMulti" jdbcType="BIT"/>
+        <result column="spt_property_name" property="sptPropertyName" jdbcType="VARCHAR"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        spt_id
+        , spt_property_id, unit, threshold, is_must, could_select,could_multi
+    </sql>
+    <select id="selectBySPTId" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select distinct spm.spt_id,spm.spt_property_id,spm.unit,spm.threshold,spm.is_must,spm.could_select,spm.could_multi,
+        sp.spt_property_name
+        from spt_property_mapping spm
+             join spt_property sp on spm.spt_property_id = sp.spt_property_id
+        where spm.spt_id = #{id,jdbcType=INTEGER}
+    </select>
+    <delete id="deleteBySPTId" parameterType="java.lang.Integer">
+        set foreign_key_checks = 0;
+        delete
+        from spt_property_mapping
+        where spt_id = #{id,jdbcType=INTEGER};
+        set foreign_key_checks = 1;
+    </delete>
+    <select id="selectByByPropertyId" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from spt_property_mapping
+        where spt_property_id = #{id,jdbcType=INTEGER}
+    </select>
+
+
+</mapper>

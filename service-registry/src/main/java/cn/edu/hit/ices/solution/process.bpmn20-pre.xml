@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:flowable="http://flowable.org/bpmn" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef" typeLanguage="http://www.w3.org/2001/XMLSchema">
+  <process id="process" isExecutable="true"> 
+    <startEvent id="_start"/>  
+    <endEvent id="_end"/>  
+    <sequenceFlow id="_start_sequenceFlow" sourceRef="_start" targetRef="_sid-3B61EEBC-3C2A-47AD-BD67-0345EA1AB4D101"/>  
+    <serviceTask flowable:candidateGroups="老人" id="_sid-3B61EEBC-3C2A-47AD-BD67-0345EA1AB4D101" name="服务浏览_0">
+      <extensionElements>
+        <flowable:taskListener delegateExpression="${uiHandler}" event="create">
+          <flowable:field name="service_name">
+            <flowable:string><![CDATA[37]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="output_var">
+            <flowable:string><![CDATA[ui_var1]]></flowable:string>
+          </flowable:field>
+        </flowable:taskListener>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6001" name="服务预约_0">
+      <extensionElements> 
+        <flowable:taskListener delegateExpression="${uiHandler}" event="create"> 
+          <flowable:field name="service38_inputvar1"> 
+            <flowable:string><![CDATA[input_var2]]></flowable:string>
+          </flowable:field>  
+          <flowable:field name="service_name">
+            <flowable:string><![CDATA[38]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="output_var">
+            <flowable:string><![CDATA[ui_var2]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="properties">
+            <flowable:string><![CDATA[service38_inputvar1]]></flowable:string>
+          </flowable:field>
+        </flowable:taskListener> 
+      </extensionElements> 
+    </serviceTask>
+    <serviceTask flowable:delegateExpression="${apiHandler}" id="_sid-2334AB64-9571-49EC-9007-6B37F0BCD3F0" name="服务订单_0"> 
+      <extensionElements> 
+        <flowable:field name="service39_inputvar1"> 
+          <flowable:string><![CDATA[input_var1]]></flowable:string>
+        </flowable:field>  
+        <flowable:field name="service_name">
+          <flowable:string><![CDATA[39]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="output_var">
+          <flowable:string><![CDATA[api_var1]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="properties">
+          <flowable:string><![CDATA[service39_inputvar1]]></flowable:string>
+        </flowable:field>
+      </extensionElements> 
+    </serviceTask>  
+    <sequenceFlow id="_sid-E9419C2A-924A-4DDA-B207-150C6B24708A01" sourceRef="_sid-3B61EEBC-3C2A-47AD-BD67-0345EA1AB4D101" targetRef="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6001">
+      <extensionElements>
+        <flowable:executionListener delegateExpression="${edgeListener}" event="start">
+          <flowable:field name="assign_from">
+            <flowable:string><![CDATA[ui_var1]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="assign_to">
+            <flowable:string><![CDATA[input_var2]]></flowable:string>
+          </flowable:field>
+        </flowable:executionListener>
+      </extensionElements>
+    </sequenceFlow>  
+    <sequenceFlow id="_sid-515C6537-5B71-4E4D-8392-5CFC0615C73E" sourceRef="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6001" targetRef="_sid-2334AB64-9571-49EC-9007-6B37F0BCD3F0">
+      <extensionElements>
+        <flowable:executionListener delegateExpression="${edgeListener}" event="start">
+          <flowable:field name="assign_from">
+            <flowable:string><![CDATA[ui_var2]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="assign_to">
+            <flowable:string><![CDATA[input_var1]]></flowable:string>
+          </flowable:field>
+        </flowable:executionListener>
+      </extensionElements>
+    </sequenceFlow>  
+    <sequenceFlow id="_sid-E544476B-2623-4E2C-8BB9-BEAC0B965BFE" sourceRef="_sid-2334AB64-9571-49EC-9007-6B37F0BCD3F0" targetRef="_end"/> 
+  </process>  
+  <bpmndi:BPMNDiagram id="BPMNDiagram_process"> 
+    <bpmndi:BPMNPlane bpmnElement="process" id="BPMNPlane_process"> 
+      <bpmndi:BPMNShape bpmnElement="_2020032613342901" id="BPMNShape_2020032613342901"> 
+        <omgdc:Bounds height="100.0" width="528.0" x="100.0" y="50.0"/> 
+      </bpmndi:BPMNShape>  
+      <bpmndi:BPMNShape bpmnElement="_sid-3B61EEBC-3C2A-47AD-BD67-0345EA1AB4D101" id="BPMNShape_sid-3B61EEBC-3C2A-47AD-BD67-0345EA1AB4D101"> 
+        <omgdc:Bounds height="80.0" width="100.0" x="180.0" y="60.0"/> 
+      </bpmndi:BPMNShape>  
+      <bpmndi:BPMNShape bpmnElement="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6001" id="BPMNShape_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6001"> 
+        <omgdc:Bounds height="80.0" width="100.0" x="315.0" y="60.0"/> 
+      </bpmndi:BPMNShape>  
+      <bpmndi:BPMNShape bpmnElement="_sid-2334AB64-9571-49EC-9007-6B37F0BCD3F0" id="BPMNShape_sid-2334AB64-9571-49EC-9007-6B37F0BCD3F0"> 
+        <omgdc:Bounds height="80.0" width="100.0" x="450.0" y="60.0"/> 
+      </bpmndi:BPMNShape>  
+      <bpmndi:BPMNShape bpmnElement="_start" id="BPMNShape_start"> 
+        <omgdc:Bounds height="30.0" width="30.0" x="40.0" y="85.0"/> 
+      </bpmndi:BPMNShape>  
+      <bpmndi:BPMNShape bpmnElement="_end" id="BPMNShape_end"> 
+        <omgdc:Bounds height="28.0" width="28.0" x="645.0" y="86.0"/> 
+      </bpmndi:BPMNShape>  
+      <bpmndi:BPMNEdge bpmnElement="_sid-E544476B-2623-4E2C-8BB9-BEAC0B965BFE" id="BPMNEdge_sid-E544476B-2623-4E2C-8BB9-BEAC0B965BFE"> 
+        <omgdi:waypoint x="550.0" y="100.0"/>  
+        <omgdi:waypoint x="645.0" y="100.0"/> 
+      </bpmndi:BPMNEdge>  
+      <bpmndi:BPMNEdge bpmnElement="_start_sequenceFlow" id="BPMNEdge_start_sequenceFlow"> 
+        <omgdi:waypoint x="70.0" y="100.0"/>  
+        <omgdi:waypoint x="180.0" y="100.0"/> 
+      </bpmndi:BPMNEdge>  
+      <bpmndi:BPMNEdge bpmnElement="_sid-E9419C2A-924A-4DDA-B207-150C6B24708A01" id="BPMNEdge_sid-E9419C2A-924A-4DDA-B207-150C6B24708A01"> 
+        <omgdi:waypoint x="280.0" y="100.0"/>  
+        <omgdi:waypoint x="315.0" y="100.0"/> 
+      </bpmndi:BPMNEdge>  
+      <bpmndi:BPMNEdge bpmnElement="_sid-515C6537-5B71-4E4D-8392-5CFC0615C73E" id="BPMNEdge_sid-515C6537-5B71-4E4D-8392-5CFC0615C73E"> 
+        <omgdi:waypoint x="415.0" y="100.0"/>  
+        <omgdi:waypoint x="450.0" y="100.0"/> 
+      </bpmndi:BPMNEdge> 
+    </bpmndi:BPMNPlane> 
+  </bpmndi:BPMNDiagram> 
+</definitions>

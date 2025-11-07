@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.dao.SPTemplateMapper">
+    <resultMap id="BaseResultMap" type="com.example.demo.pojo.SPTemplate">
+        <id column="spt_id" property="id" jdbcType="INTEGER"/>
+        <result column="spt_name" property="name" jdbcType="VARCHAR"/>
+        <result column="spt_description" property="description" jdbcType="VARCHAR"/>
+        <collection property="categories" ofType="com.example.demo.pojo.SPTCategory" select="getCategories" column="{sptId=spt_id}" javaType="java.util.List">
+            <id column="spt_category_id" property="id"  jdbcType="INTEGER"/>
+            <result column="spt_category_name" property="name" jdbcType="VARCHAR"/>
+        </collection>
+    </resultMap>
+    <!--子查询的resultMap-->
+    <resultMap id="CategoryMap" type="com.example.demo.pojo.SPTCategory">
+            <id column="spt_category_id" property="id"  jdbcType="INTEGER"/>
+            <result column="spt_category_name" property="name" jdbcType="VARCHAR"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        spt_id
+        , spt_name, spt_description
+    </sql>
+    <select id="getCategories" resultMap="CategoryMap">
+        select c.spt_category_id,c.spt_category_name
+        from
+            (select *
+             from spt_category_mapping
+             where  spt_id = #{sptId,jdbcType=INTEGER}) as cm
+         left join spt_category c on cm.category_id=c.spt_category_id
+-- 不好使
+<!--        <where>-->
+<!--            <if test="category !=null ">-->
+<!--                c.spt_category_name in-->
+<!--                <foreach item='item' index='index' collection='category' open='(' separator=',' close=')'>-->
+<!--                #{item}-->
+<!--                </foreach>-->
+<!--            </if>-->
+<!--        </where>-->
+    </select>
+
+
+
+
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from spt
+        where spt_id = #{id,jdbcType=INTEGER}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete
+        from spt
+        where spt_id = #{id,jdbcType=INTEGER}
+    </delete>
+    <insert id="insert" parameterType="com.example.demo.pojo.SPTemplate">
+        insert into spt (spt_id, spt_name, spt_description)
+        values (#{id,jdbcType=INTEGER}, #{name,jdbcType=VARCHAR}, #{description,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id" keyColumn="spt_id"
+            parameterType="com.example.demo.pojo.SPTemplate">
+        insert into spt
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                spt_id,
+            </if>
+            <if test="name != null">
+                spt_name,
+            </if>
+            <if test="description != null">
+                spt_description,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="name != null">
+                #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="description != null">
+                #{description,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <insert id="insertSPTCategoryMapping">
+        insert into spt_category_mapping(spt_id, category_id, full_link)
+        values (#{sptId,jdbcType=INTEGER}, #{categoryId,jdbcType=INTEGER}, #{fullLink,jdbcType=BOOLEAN})
+    </insert>
+
+    <insert id="insertSPTPropertyMapping" parameterType="com.example.demo.pojo.SPTPropertyMapping">
+        insert into spt_property_mapping(spt_id, spt_property_id, unit, threshold, is_must, could_select,could_multi)
+        values (#{sptId,jdbcType=INTEGER}, #{sptPropertyId,jdbcType=INTEGER}, #{unit,jdbcType=VARCHAR},
+                #{threshold,jdbcType=VARCHAR}, #{isMust,jdbcType=BOOLEAN}, #{couldSelect,jdbcType=BOOLEAN},#{couldMulti,jdbcType=BOOLEAN})
+    </insert>
+
+    <insert id="insertSPTPropertyMappinOption" parameterType="com.example.demo.pojo.SPTPropertyMappingOption">
+        insert into spt_property_mapping_option(spt_id, spt_property_id, value_type, min_num_value, max_num_value,
+                                                string_value)
+        values (#{sptId,jdbcType=INTEGER}, #{sptPropertyId,jdbcType=INTEGER}, #{valueType,jdbcType=VARCHAR},
+                #{minValue,jdbcType=REAL}, #{maxValue,jdbcType=REAL}, #{value,jdbcType=VARCHAR})
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.example.demo.pojo.SPTemplate">
+        update spt
+        <set>
+            <if test="name != null">
+                spt_name = #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="description != null">
+                spt_description = #{description,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where spt_id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.example.demo.pojo.SPTemplate">
+        update spt
+        set spt_name        = #{name,jdbcType=VARCHAR},
+            spt_description = #{description,jdbcType=VARCHAR}
+        where spt_id = #{id,jdbcType=INTEGER}
+
+    </update>
+    <select id="getAllTemplates" resultMap="BaseResultMap">
+        select
+        t.<include refid="Base_Column_List"/>,c.*
+        from spt t,spt_category_mapping tc, spt_category c
+        where t.spt_id = tc.spt_id
+        and tc.category_id = c.spt_category_id
+    </select>
+    <select id="queryWithConditions" resultMap="BaseResultMap">
+        select
+        t.<include refid="Base_Column_List"/>
+        from spt t
+        where 1=1
+        <if test="name !=null and name!=''">
+            and t.spt_name LIKE CONCAT('%',#{name},'%')
+        </if>
+        <if test="description !=null and description!=''">
+            and t.spt_description LIKE CONCAT('%',#{description},'%')
+        </if>
+
+    </select>
+</mapper>

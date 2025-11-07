@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.dao.SPTPropertyMappingOptionMapper" >
+    <resultMap id="BaseResultMap" type="com.example.demo.pojo.SPTPropertyMappingOption" >
+        <id column="spt_property_mapping_option_id" property="id" jdbcType="INTEGER" />
+        <result column="spt_id" property="sptId" jdbcType="INTEGER" />
+        <result column="spt_property_id" property="sptPropertyId" jdbcType="INTEGER" />
+        <result column="value_type" property="valueType" jdbcType="VARCHAR" />
+        <result column="min_num_value" property="minValue" jdbcType="REAL" />
+        <result column="max_num_value" property="maxValue" jdbcType="REAL" />
+        <result column="string_value" property="value" jdbcType="VARCHAR" />
+
+    </resultMap>
+    <sql id="Base_Column_List" >
+        spt_property_mapping_option_id, spt_id, spt_property_id, value_type,min_num_value,max_num_value,string_value
+    </sql>
+    <select id="selectBySPTIdAndPropId" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+        select
+        <include refid="Base_Column_List" />
+        from spt_property_mapping_option
+        where spt_id = #{sptId,jdbcType=INTEGER} and spt_property_id = #{sptPropertyId,jdbcType=INTEGER}
+    </select>
+    <delete id="deleteBySPTId" parameterType="java.lang.Integer">
+        delete
+        from spt_property_mapping_option
+        where spt_id = #{id,jdbcType=INTEGER}
+    </delete>
+
+
+</mapper>

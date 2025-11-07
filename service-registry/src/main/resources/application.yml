@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: service-center
+  datasource:
+    primary:
+      driverClassName: com.mysql.cj.jdbc.Driver
+      #gym 本地
+#      jdbc-url: jdbc:mysql://127.0.0.1:3306/flow?characterEncoding=UTF-8
+      #gym 远程
+      jdbc-url: jdbc:mysql://10.147.19.68:13306/flow6?characterEncoding=UTF-8
+      username: root
+      password: 123456
+    secondary:
+      driverClassName: com.mysql.cj.jdbc.Driver
+      #gym 本地
+#      jdbc-url: jdbc:mysql://127.0.0.1:33306/big_service?useUnicode=true&characterEncoding=utf8
+      #gym 远程
+      jdbc-url: jdbc:mysql://10.147.19.68:13306/big_service?useUnicode=true&characterEncoding=utf8
+      username: root
+      password: 123456
+  jpa:
+    hibernate:
+      primary-dialect: cn.edu.hit.ices.servicemanager.conf.MySQL5DialectUTF8
+      secondary-dialect: cn.edu.hit.ices.servicemanager.conf.MySQL5DialectUTF8
+#      ddl-auto: update
+    open-in-view: true
+    show-sql: true
+    database-platform: cn.edu.hit.ices.conf.MySQL5DialectUTF8
+  rabbitmq:
+    host: 10.147.19.68
+    port: 5672
+    username: guest
+    password: guest
+    # mq生产者配置
+    # 设置confirm机制，确定消息到达
+    publisher-confirm-type: correlated
+    # mq消费者配置
+    # 设置消费端手动 ack
+    listener:
+      imple.acknowledge-mode: manual
+      # 消费者最小数量
+      simple:
+        concurrency: 1
+        # 消费之最大数量
+        max-concurrency: 1
+        #在单个请求中处理的消息个数，可以同时处理的最大消息数量(相当于basicQoS设置)
+        prefetch: 1
+
+
+server:
+  port: 8090
+
+flowable:
+  async-executor-activate: true
+  database-schema-update: false
+
+api:
+  readTimeout: 10000
+  connectTimeout: 10000
+
+ios:
+  ip: http://10.147.19.68:9095
+

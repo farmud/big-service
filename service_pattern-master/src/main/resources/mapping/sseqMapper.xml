@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.dao.sseqMapper" >
+  <resultMap id="BaseResultMap" type="com.example.demo.pojo.sseq" >
+    <result column="sid" property="sid" jdbcType="VARCHAR" />
+    <result column="spid" property="spid" jdbcType="VARCHAR" />
+    <result column="seq" property="seq" jdbcType="INTEGER" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    sid, spid, seq
+  </sql>
+  <insert id="insert" parameterType="com.example.demo.pojo.sseq" >
+    insert into sseq (sid, spid, seq
+      )
+    values (#{sid,jdbcType=VARCHAR}, #{spid,jdbcType=VARCHAR}, #{seq,jdbcType=INTEGER}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.example.demo.pojo.sseq" >
+    insert into sseq
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="sid != null" >
+        sid,
+      </if>
+      <if test="spid != null" >
+        spid,
+      </if>
+      <if test="seq != null" >
+        seq,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="sid != null" >
+        #{sid,jdbcType=VARCHAR},
+      </if>
+      <if test="spid != null" >
+        #{spid,jdbcType=VARCHAR},
+      </if>
+      <if test="seq != null" >
+        #{seq,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+
+  <select id="selectsseq" resultMap="BaseResultMap" parameterType="com.example.demo.pojo.sseq" >
+    select
+    <include refid="Base_Column_List" />
+    from sseq
+    <where>
+      <if test="sid != null" >
+        sid = #{sid,jdbcType=VARCHAR}
+      </if>
+      <if test="spid != null" >
+        and spid = #{spid,jdbcType=VARCHAR}
+      </if>
+      <if test="seq != null" >
+        and seq = #{seq,jdbcType=INTEGER},
+      </if>
+    </where>
+  </select>
+
+</mapper>

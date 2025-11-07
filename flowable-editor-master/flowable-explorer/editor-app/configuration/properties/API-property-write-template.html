@@ -1,0 +1,6 @@
+
+<div ng-controller="APICtrl">
+	<input type="input" ng-model="search"><input type="button" value="Search" ng-click="doSearch($event)"></input>
+    <select ng-model="property.value" ng-options="op as op for op in options" ng-change="multiInstanceChanged()">
+    </select>
+</div>

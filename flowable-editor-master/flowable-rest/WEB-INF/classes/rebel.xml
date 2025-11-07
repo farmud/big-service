@@ -1,0 +1,9 @@
+(1), enable(2)
+09-17 18:56:43:573: [Tid=90252][Common]ReportData: dx,  ret(1), ver(11)
+09-17 18:56:43:573: [Tid=90252][Common]ReportData: cpu, ret(1), type(1), name(Intel(R) Core(TM) i5-7400 CPU @ 3.00GHz)
+09-17 18:56:43:573: [Tid=90252][Common]ReportData: apk, ret(0), apk(com.hypergryph.arknights), Engine(2), rule id(0), rule apk()
+09-17 18:56:43:573: [Tid=90252][Common]ReportData: crash, ret(0), module(), version(), crashId()
+09-17 18:56:43:632: [Tid=90252][Common]ReportData: display device, ret(1), id(PCI\VEN_8086&DEV_5912&SUBSYS_86941043&REV_04), name(Intel(R) HD Graphics 630), drive version(21.20.16.4508), drive date(8-27-2016), venid(VEN_8086), decid(DEV_5912)
+09-17 18:56:43:639: [Tid=90252][Common]Leave Function ReportData: retcode(1) 
+
+09-17 18:56:53:641: [Tid=90252][Common]///////////////////////////// TxGaDcc Log End /

@@ -1,0 +1,55 @@
+
+<div ng-controller="KisBpmStringPropertyCtrl">
+<!--    <div ng-show="property.key=='oryx-servicetaskclass'">
+        <input type="input" ng-model="property.value"
+               class="form-control"
+               ng-blur="inputBlurred()"
+               ng-keypress="enterPressed($event)"><input type="button" value="Search" ng-click="doSearch1($event)"></input>
+        <br>从服务库中寻找服务ID</br>
+    </div>
+    <div ng-show="property.key=='oryx-formkeydefinition'">
+        <input type="input" ng-model="property.value"
+               class="form-control"
+               ng-blur="inputBlurred()"
+               ng-keypress="enterPressed($event)"><input type="button" value="Search" ng-click="doSearch2($event)"></input>
+        <br>从服务库中寻找服务ID</br>
+    </div>-->
+    <div ng-show="property.key=='oryx-servicetaskclass'">
+        输入服务ID<input type="text" ng-model="property.value"
+                     ng-blur="inputBlurred()"
+                     ng-keypress="enterPressed($event)">
+        <br>输入服务名称查询服务ID</br>
+        <input type="text" ng-model="search"><input type="button" value="Search" ng-click="doSearch1($event)"></input>
+        <select ng-model="property.value" ng-options="op as op for op in options" ng-change="inputBlurred()"></select>
+    </div>
+    <div ng-show="property.key=='oryx-formkeydefinition'">
+        输入服务ID<input type="text" ng-model="property.value"
+                     ng-blur="inputBlurred()"
+                     ng-keypress="enterPressed($event)">
+        <br>输入服务名称查询服务ID</br>
+        <input type="text" ng-model="search"><input type="button" value="Search" ng-click="doSearch1($event)"></input>
+        <select ng-model="property.value" ng-options="op as op for op in options" ng-change="inputBlurred()"></select>
+    </div>
+    <div ng-show="property.key=='oryx-prioritydefinition'">
+        <input type="text" ng-model="search"><input type="button" value="Search" ng-click="doSearch1($event)"></input>
+        <select ng-model="property.value" ng-options="op as op for op in options" ng-change="inputBlurred()"></select>
+    </div>
+    <div ng-show="property.key=='oryx-overrideid'">
+        <input type="text" ng-model="search"><input type="button" value="Search" ng-click="doSearch3($event)"></input>
+        <select ng-model="property.value" ng-options="op as op for op in options" ng-change="inputBlurred()"></select>
+    </div>
+
+    <div ng-show="property.key=='oryx-name'">
+        <input type="text" ng-model="property.value"
+               class="form-control"
+               auto-focus
+               ng-blur="inputBlurred()"
+               ng-keypress="enterPressed($event)"/>
+    </div>
+
+    <input type="text" ng-model="property.value" ng-show="(property.key!='oryx-servicetaskclass')&&(property.key!='oryx-formkeydefinition')&&(property.key!='oryx-prioritydefinition')&&(property.key!='oryx-overrideid')&&(property.key!='oryx-name')"
+           class="form-control"
+           auto-focus
+           ng-blur="inputBlurred()"
+           ng-keypress="enterPressed($event)"/>
+</div>

@@ -1,0 +1,12 @@
+FROM python:3.7-slim
+
+WORKDIR /app
+COPY . /app/
+RUN pip install -i https://pypi.tuna.tsinghua.edu.cn/simple/ flask
+RUN pip install -i https://pypi.tuna.tsinghua.edu.cn/simple/ pymysql
+RUN pip install -i https://pypi.tuna.tsinghua.edu.cn/simple/ requests
+RUN pip install -i https://pypi.tuna.tsinghua.edu.cn/simple/ flask-cors
+RUN pip install -i https://pypi.tuna.tsinghua.edu.cn/simple/ jieba
+RUN chmod a+xrw -R /app
+EXPOSE 8082
+CMD ["python", "./server.py"]

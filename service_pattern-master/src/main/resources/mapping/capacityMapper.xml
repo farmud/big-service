@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.dao.capacityMapper" >
+  <resultMap id="BaseResultMap" type="com.example.demo.pojo.capacity" >
+    <id column="sid" property="sid" jdbcType="INTEGER" />
+    <result column="is_change" property="isChange" jdbcType="INTEGER" />
+    <result column="schedule_type" property="scheduleType" jdbcType="VARCHAR" />
+    <result column="change_value_type" property="changeValueType" jdbcType="VARCHAR" />
+    <result column="value" property="value" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    sid, is_change, schedule_type, change_value_type, value
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+    select 
+    <include refid="Base_Column_List" />
+    from capacity
+    where sid = #{sid,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+    delete from capacity
+    where sid = #{sid,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.example.demo.pojo.capacity" >
+    insert into capacity (sid, is_change, schedule_type, 
+      change_value_type, value)
+    values (#{sid,jdbcType=INTEGER}, #{isChange,jdbcType=INTEGER}, #{scheduleType,jdbcType=VARCHAR}, 
+      #{changeValueType,jdbcType=VARCHAR}, #{value,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.example.demo.pojo.capacity" >
+    insert into capacity
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="sid != null" >
+        sid,
+      </if>
+      <if test="isChange != null" >
+        is_change,
+      </if>
+      <if test="scheduleType != null" >
+        schedule_type,
+      </if>
+      <if test="changeValueType != null" >
+        change_value_type,
+      </if>
+      <if test="value != null" >
+        value,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="sid != null" >
+        #{sid,jdbcType=INTEGER},
+      </if>
+      <if test="isChange != null" >
+        #{isChange,jdbcType=INTEGER},
+      </if>
+      <if test="scheduleType != null" >
+        #{scheduleType,jdbcType=VARCHAR},
+      </if>
+      <if test="changeValueType != null" >
+        #{changeValueType,jdbcType=VARCHAR},
+      </if>
+      <if test="value != null" >
+        #{value,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.example.demo.pojo.capacity" >
+    update capacity
+    <set >
+      <if test="isChange != null" >
+        is_change = #{isChange,jdbcType=INTEGER},
+      </if>
+      <if test="scheduleType != null" >
+        schedule_type = #{scheduleType,jdbcType=VARCHAR},
+      </if>
+      <if test="changeValueType != null" >
+        change_value_type = #{changeValueType,jdbcType=VARCHAR},
+      </if>
+      <if test="value != null" >
+        value = #{value,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where sid = #{sid,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.example.demo.pojo.capacity" >
+    update capacity
+    set is_change = #{isChange,jdbcType=INTEGER},
+      schedule_type = #{scheduleType,jdbcType=VARCHAR},
+      change_value_type = #{changeValueType,jdbcType=VARCHAR},
+      value = #{value,jdbcType=VARCHAR}
+    where sid = #{sid,jdbcType=INTEGER}
+  </update>
+</mapper>

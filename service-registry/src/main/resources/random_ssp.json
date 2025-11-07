@@ -1,0 +1,1440 @@
+[
+    {
+        "services": [
+            {
+                "serviceName": "random_8",
+                "features": [
+                    {
+                        "name": "急救"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "通讯"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "日常娱乐"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "租车"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Google"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "深圳",
+                "period": "0 0 8 * * 1-5 for 8 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 29.55
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 5344
+                    }
+                ]
+            },
+            {
+                "serviceName": "random_22",
+                "features": [
+                    {
+                        "name": "通讯"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "治疗"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "健康养老"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Google"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "哈尔滨",
+                "period": "0 0 8 * * 1-6 for 4 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 76.13
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 8955
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 105.67999999999999
+            },
+            {
+                "name": "最长响应时间",
+                "value": 8955
+            }
+        ],
+        "features": [
+            "治疗",
+            "健康养老",
+            "出租车",
+            "看护",
+            "通讯",
+            "租车",
+            "日常娱乐",
+            "医疗保健"
+        ],
+        "provider": "Google",
+        "id": "extracted_0",
+        "freq": 4
+    },
+    {
+        "services": [
+            {
+                "serviceName": "cure",
+                "features": [
+                    {
+                        "name": "治疗"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "ICES"
+                },
+                "textDescription": "治疗",
+                "region": "哈尔滨",
+                "period": "0 0 8 * * 1-5 for 8 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 500
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 4000
+                    }
+                ]
+            },
+            {
+                "serviceName": "random_24",
+                "features": [
+                    {
+                        "name": "急救"
+                    },
+                    {
+                        "name": "通讯"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "通讯"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "ICES"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "北京",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 16.56
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 7555
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 516.56
+            },
+            {
+                "name": "最长响应时间",
+                "value": 7555
+            }
+        ],
+        "features": [
+            "出租车",
+            "通讯",
+            "医疗保健"
+        ],
+        "provider": "ICES",
+        "id": "extracted_1",
+        "freq": 4
+    },
+    {
+        "services": [
+            {
+                "serviceName": "inform_family",
+                "features": [
+                    {
+                        "name": "通讯"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "ICES"
+                },
+                "textDescription": "通知家属",
+                "region": "哈尔滨",
+                "period": "0 0 8 * * 1-6 for 4 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 10
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 800
+                    }
+                ]
+            },
+            {
+                "serviceName": "random_26",
+                "features": [
+                    {
+                        "name": "急救"
+                    },
+                    {
+                        "name": "通讯"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "健康养老"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "租车"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "ICES"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "威海",
+                "period": "0 0 8 * * 1-5 for 8 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 2.82
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 1941
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 12.82
+            },
+            {
+                "name": "最长响应时间",
+                "value": 1941
+            }
+        ],
+        "features": [
+            "健康养老",
+            "看护",
+            "租车",
+            "医疗保健"
+        ],
+        "provider": "ICES",
+        "id": "extracted_2",
+        "freq": 3
+    },
+    {
+        "services": [
+            {
+                "serviceName": "call120",
+                "features": [
+                    {
+                        "name": "急救"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "ICES"
+                },
+                "textDescription": "120急救",
+                "region": "哈尔滨",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 100
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 3000
+                    }
+                ]
+            },
+            {
+                "serviceName": "inform_family",
+                "features": [
+                    {
+                        "name": "通讯"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "ICES"
+                },
+                "textDescription": "通知家属",
+                "region": "哈尔滨",
+                "period": "0 0 8 * * 1-6 for 4 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 10
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 800
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 110
+            },
+            {
+                "name": "最长响应时间",
+                "value": 3000
+            }
+        ],
+        "features": [
+            "出租车",
+            "看护",
+            "医疗保健"
+        ],
+        "provider": "ICES",
+        "id": "extracted_3",
+        "freq": 3
+    },
+    {
+        "services": [
+            {
+                "serviceName": "random_9",
+                "features": [
+                    {
+                        "name": "急救"
+                    },
+                    {
+                        "name": "治疗"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "治疗"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "租车"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Alibaba"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "威海",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 33.91
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 1464
+                    }
+                ]
+            },
+            {
+                "serviceName": "random_28",
+                "features": [],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "治疗"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "通讯"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Alibaba"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "威海",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 24.56
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 1764
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 58.47
+            },
+            {
+                "name": "最长响应时间",
+                "value": 1764
+            }
+        ],
+        "features": [
+            "治疗",
+            "出租车",
+            "看护",
+            "租车",
+            "通讯",
+            "医疗保健"
+        ],
+        "provider": "Alibaba",
+        "id": "extracted_4",
+        "freq": 3
+    },
+    {
+        "services": [
+            {
+                "serviceName": "random_9",
+                "features": [
+                    {
+                        "name": "急救"
+                    },
+                    {
+                        "name": "治疗"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "治疗"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "租车"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Alibaba"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "威海",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 33.91
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 1464
+                    }
+                ]
+            },
+            {
+                "serviceName": "random_21",
+                "features": [
+                    {
+                        "name": "治疗"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "通讯"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "日常娱乐"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "健康养老"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Alibaba"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "威海",
+                "period": "0 0 8 * * 1-5 for 8 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 29.51
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 5240
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 63.42
+            },
+            {
+                "name": "最长响应时间",
+                "value": 5240
+            }
+        ],
+        "features": [
+            "治疗",
+            "健康养老",
+            "出租车",
+            "看护",
+            "租车",
+            "通讯",
+            "日常娱乐",
+            "医疗保健"
+        ],
+        "provider": "Alibaba",
+        "id": "extracted_5",
+        "freq": 3
+    },
+    {
+        "services": [
+            {
+                "serviceName": "random_10",
+                "features": [
+                    {
+                        "name": "急救"
+                    },
+                    {
+                        "name": "治疗"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "治疗"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Alibaba"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "北京",
+                "period": "0 0 8 * * 1-6 for 4 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 13.31
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 7285
+                    }
+                ]
+            },
+            {
+                "serviceName": "random_25",
+                "features": [
+                    {
+                        "name": "急救"
+                    },
+                    {
+                        "name": "治疗"
+                    },
+                    {
+                        "name": "通讯"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "通讯"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "日常娱乐"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "租车"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Alibaba"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "哈尔滨",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 64.14
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 5429
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 77.45
+            },
+            {
+                "name": "最长响应时间",
+                "value": 7285
+            }
+        ],
+        "features": [
+            "治疗",
+            "出租车",
+            "看护",
+            "通讯",
+            "租车",
+            "日常娱乐",
+            "医疗保健"
+        ],
+        "provider": "Alibaba",
+        "id": "extracted_6",
+        "freq": 3
+    },
+    {
+        "services": [
+            {
+                "serviceName": "random_9",
+                "features": [
+                    {
+                        "name": "急救"
+                    },
+                    {
+                        "name": "治疗"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "治疗"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "租车"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Alibaba"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "威海",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 33.91
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 1464
+                    }
+                ]
+            },
+            {
+                "serviceName": "random_29",
+                "features": [
+                    {
+                        "name": "急救"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "通讯"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "日常娱乐"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Alibaba"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "北京",
+                "period": "0 0 8 * * 1-5 for 8 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 93.23
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 4865
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 127.14
+            },
+            {
+                "name": "最长响应时间",
+                "value": 4865
+            }
+        ],
+        "features": [
+            "治疗",
+            "出租车",
+            "看护",
+            "租车",
+            "通讯",
+            "日常娱乐",
+            "医疗保健"
+        ],
+        "provider": "Alibaba",
+        "id": "extracted_7",
+        "freq": 3
+    },
+    {
+        "services": [
+            {
+                "serviceName": "random_2",
+                "features": [
+                    {
+                        "name": "急救"
+                    },
+                    {
+                        "name": "治疗"
+                    },
+                    {
+                        "name": "通讯"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "租车"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Google"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "威海",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 59.34
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 9069
+                    }
+                ]
+            },
+            {
+                "serviceName": "random_13",
+                "features": [],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "通讯"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "日常娱乐"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "健康养老"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Google"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "威海",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 61.19
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 10089
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 120.53
+            },
+            {
+                "name": "最长响应时间",
+                "value": 10089
+            }
+        ],
+        "features": [
+            "健康养老",
+            "出租车",
+            "看护",
+            "租车",
+            "通讯",
+            "日常娱乐",
+            "医疗保健"
+        ],
+        "provider": "Google",
+        "id": "extracted_8",
+        "freq": 3
+    },
+    {
+        "services": [
+            {
+                "serviceName": "random_7",
+                "features": [
+                    {
+                        "name": "急救"
+                    },
+                    {
+                        "name": "治疗"
+                    },
+                    {
+                        "name": "通讯"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "通讯"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "日常娱乐"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "健康养老"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Google"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "威海",
+                "period": "0 0 8 * * 1-5 for 8 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 32.59
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 1903
+                    }
+                ]
+            },
+            {
+                "serviceName": "random_8",
+                "features": [
+                    {
+                        "name": "急救"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "看护"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "通讯"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "日常娱乐"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "租车"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "Google"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "深圳",
+                "period": "0 0 8 * * 1-5 for 8 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 29.55
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 5344
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 62.14
+            },
+            {
+                "name": "最长响应时间",
+                "value": 5344
+            }
+        ],
+        "features": [
+            "健康养老",
+            "出租车",
+            "看护",
+            "通讯",
+            "租车",
+            "日常娱乐",
+            "医疗保健"
+        ],
+        "provider": "Google",
+        "id": "extracted_9",
+        "freq": 3
+    },
+    {
+        "services": [
+            {
+                "serviceName": "random_24",
+                "features": [
+                    {
+                        "name": "急救"
+                    },
+                    {
+                        "name": "通讯"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "通讯"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "ICES"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "北京",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 16.56
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 7555
+                    }
+                ]
+            },
+            {
+                "serviceName": "call120",
+                "features": [
+                    {
+                        "name": "急救"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "ICES"
+                },
+                "textDescription": "120急救",
+                "region": "哈尔滨",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 100
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 3000
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 116.56
+            },
+            {
+                "name": "最长响应时间",
+                "value": 7555
+            }
+        ],
+        "features": [
+            "出租车",
+            "通讯",
+            "医疗保健"
+        ],
+        "provider": "ICES",
+        "id": "extracted_10",
+        "freq": 3
+    },
+    {
+        "services": [
+            {
+                "serviceName": "call120",
+                "features": [
+                    {
+                        "name": "急救"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "医疗保健"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "ICES"
+                },
+                "textDescription": "120急救",
+                "region": "哈尔滨",
+                "period": "0 0 0 * * * for 24 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 100
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 3000
+                    }
+                ]
+            },
+            {
+                "serviceName": "random_0",
+                "features": [
+                    {
+                        "name": "治疗"
+                    },
+                    {
+                        "name": "通讯"
+                    }
+                ],
+                "categoryMappings": [
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "出租车"
+                        }
+                    },
+                    {
+                        "fullLink": true,
+                        "category": {
+                            "catelogyName": "健康养老"
+                        }
+                    }
+                ],
+                "provider": {
+                    "name": "ICES"
+                },
+                "textDescription": "随机生成的服务",
+                "region": "北京",
+                "period": "0 0 8 * * 1-6 for 4 hours",
+                "index": [
+                    {
+                        "name": "平均花费",
+                        "value": 32.1
+                    },
+                    {
+                        "name": "最长响应时间",
+                        "value": 7895
+                    }
+                ]
+            }
+        ],
+        "index": [
+            {
+                "name": "平均花费",
+                "value": 132.1
+            },
+            {
+                "name": "最长响应时间",
+                "value": 7895
+            }
+        ],
+        "features": [
+            "健康养老",
+            "出租车",
+            "医疗保健"
+        ],
+        "provider": "ICES",
+        "id": "extracted_11",
+        "freq": 3
+    }
+]

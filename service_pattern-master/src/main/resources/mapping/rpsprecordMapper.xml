@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.dao.rpsprecordMapper" >
+  <resultMap id="BaseResultMap" type="com.example.demo.pojo.rpsprecord" >
+    <id column="context" property="context" jdbcType="VARCHAR" />
+    <id column="rp_id" property="rpId" jdbcType="VARCHAR" />
+    <id column="sp_id" property="spId" jdbcType="VARCHAR" />
+    <result column="times" property="times" jdbcType="INTEGER" />
+    <result column="p" property="p" jdbcType="REAL" />
+    <result column="renew" property="renew" jdbcType="VARCHAR" />
+    <result column="renew" property="renew" jdbcType="VARCHAR" />
+    <result column="renew" property="renew" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    context, rp_id, sp_id, times, p, renew
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="com.example.demo.pojo.rpsprecordKey" >
+    select
+    <include refid="Base_Column_List" />
+    from rpsprecord
+    where context = #{context,jdbcType=VARCHAR}
+      and rp_id = #{rpId,jdbcType=VARCHAR}
+      and sp_id = #{spId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="com.example.demo.pojo.rpsprecordKey" >
+    delete from rpsprecord
+    <where>
+      <if test="context != null" >
+        context = #{context,jdbcType=VARCHAR}
+      </if>
+      <if test="rpId != null" >
+        and rp_id = #{rpId,jdbcType=VARCHAR}
+      </if>
+      <if test="spId != null" >
+        and sp_id = #{spId,jdbcType=VARCHAR}
+      </if>
+    </where>
+  </delete>
+  <insert id="insert" parameterType="com.example.demo.pojo.rpsprecord" >
+    insert into rpsprecord (context, rp_id, sp_id, 
+      times, p, renew)
+    values (#{context,jdbcType=VARCHAR}, #{rpId,jdbcType=VARCHAR}, #{spId,jdbcType=VARCHAR}, 
+      #{times,jdbcType=INTEGER}, #{p,jdbcType=REAL}, #{renew,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.example.demo.pojo.rpsprecord" >
+    insert into rpsprecord
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="context != null" >
+        context,
+      </if>
+      <if test="rpId != null" >
+        rp_id,
+      </if>
+      <if test="spId != null" >
+        sp_id,
+      </if>
+      <if test="times != null" >
+        times,
+      </if>
+      <if test="p != null" >
+        p,
+      </if>
+      <if test="renew != null" >
+        renew,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="context != null" >
+        #{context,jdbcType=VARCHAR},
+      </if>
+      <if test="rpId != null" >
+        #{rpId,jdbcType=VARCHAR},
+      </if>
+      <if test="spId != null" >
+        #{spId,jdbcType=VARCHAR},
+      </if>
+      <if test="times != null" >
+        #{times,jdbcType=INTEGER},
+      </if>
+      <if test="p != null" >
+        #{p,jdbcType=REAL},
+      </if>
+      <if test="renew != null" >
+        #{renew,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.example.demo.pojo.rpsprecord" >
+    update rpsprecord
+    <set >
+      <if test="times != null" >
+        times = #{times,jdbcType=INTEGER},
+      </if>
+      <if test="p != null" >
+        p = #{p,jdbcType=REAL},
+      </if>
+      <if test="renew != null" >
+        renew = #{renew,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where context = #{context,jdbcType=VARCHAR}
+      and rp_id = #{rpId,jdbcType=VARCHAR}
+      and sp_id = #{spId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.example.demo.pojo.rpsprecord" >
+    update rpsprecord
+    set times = #{times,jdbcType=INTEGER},
+      p = #{p,jdbcType=REAL},
+      renew = #{renew,jdbcType=VARCHAR}
+    where context = #{context,jdbcType=VARCHAR}
+      and rp_id = #{rpId,jdbcType=VARCHAR}
+      and sp_id = #{spId,jdbcType=VARCHAR}
+  </update>
+
+  <select id="selectrecord" resultMap="BaseResultMap" parameterType="com.example.demo.pojo.rpsprecordKey" >
+    select
+    <include refid="Base_Column_List" />
+    from rpsprecord
+    <where>
+      <if test="rpId != null" >
+        rp_id = #{rpId,jdbcType=VARCHAR}
+      </if>
+      <if test="spId != null" >
+        and sp_id = #{spId,jdbcType=VARCHAR}
+      </if>
+    </where>
+  </select>
+
+<!--  有问题了 不在一个数据库不能关联表-->
+  <select id="selectRecordByName" resultMap="BaseResultMap" parameterType="com.example.demo.pojo.rpsprecordKey" >
+    select
+    <include refid="Base_Column_List" />
+    from rpsprecord
+    <where>
+      <if test="rpId != null" >
+        rp_id = #{rpId,jdbcType=VARCHAR}
+      </if>
+      <if test="spId != null" >
+        and sp_id = #{spId,jdbcType=VARCHAR}
+      </if>
+    </where>
+  </select>
+</mapper>

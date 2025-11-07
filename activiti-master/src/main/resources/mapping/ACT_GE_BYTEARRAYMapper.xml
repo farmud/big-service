@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.bigservice.activiti.dao.ACT_GE_BYTEARRAYMapper" >
+  <resultMap id="BaseResultMap" type="com.bigservice.activiti.pojo.ACT_GE_BYTEARRAY" >
+    <id column="ID_" property="id" jdbcType="VARCHAR" />
+    <result column="REV_" property="rev" jdbcType="INTEGER" />
+    <result column="NAME_" property="name" jdbcType="VARCHAR" />
+    <result column="DEPLOYMENT_ID_" property="deploymentId" jdbcType="VARCHAR" />
+    <result column="GENERATED_" property="generated" jdbcType="TINYINT" />
+  </resultMap>
+  <resultMap id="ResultMapWithBLOBs" type="com.bigservice.activiti.pojo.ACT_GE_BYTEARRAY" extends="BaseResultMap" >
+    <result column="BYTES_" property="bytes" jdbcType="LONGVARBINARY" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    ID_, REV_, NAME_, DEPLOYMENT_ID_, GENERATED_
+  </sql>
+  <sql id="Blob_Column_List" >
+    BYTES_
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="ResultMapWithBLOBs" parameterType="java.lang.String" >
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from ACT_GE_BYTEARRAY
+    where ID_ = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String" >
+    delete from ACT_GE_BYTEARRAY
+    where ID_ = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.bigservice.activiti.pojo.ACT_GE_BYTEARRAY" >
+    insert into ACT_GE_BYTEARRAY (ID_, REV_, NAME_, 
+      DEPLOYMENT_ID_, GENERATED_, BYTES_
+      )
+    values (#{id,jdbcType=VARCHAR}, #{rev,jdbcType=INTEGER}, #{name,jdbcType=VARCHAR}, 
+      #{deploymentId,jdbcType=VARCHAR}, #{generated,jdbcType=TINYINT}, #{bytes,jdbcType=LONGVARBINARY}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.bigservice.activiti.pojo.ACT_GE_BYTEARRAY" >
+    insert into ACT_GE_BYTEARRAY
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        ID_,
+      </if>
+      <if test="rev != null" >
+        REV_,
+      </if>
+      <if test="name != null" >
+        NAME_,
+      </if>
+      <if test="deploymentId != null" >
+        DEPLOYMENT_ID_,
+      </if>
+      <if test="generated != null" >
+        GENERATED_,
+      </if>
+      <if test="bytes != null" >
+        BYTES_,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="rev != null" >
+        #{rev,jdbcType=INTEGER},
+      </if>
+      <if test="name != null" >
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="deploymentId != null" >
+        #{deploymentId,jdbcType=VARCHAR},
+      </if>
+      <if test="generated != null" >
+        #{generated,jdbcType=TINYINT},
+      </if>
+      <if test="bytes != null" >
+        #{bytes,jdbcType=LONGVARBINARY},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.bigservice.activiti.pojo.ACT_GE_BYTEARRAY" >
+    update ACT_GE_BYTEARRAY
+    <set >
+      <if test="rev != null" >
+        REV_ = #{rev,jdbcType=INTEGER},
+      </if>
+      <if test="name != null" >
+        NAME_ = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="deploymentId != null" >
+        DEPLOYMENT_ID_ = #{deploymentId,jdbcType=VARCHAR},
+      </if>
+      <if test="generated != null" >
+        GENERATED_ = #{generated,jdbcType=TINYINT},
+      </if>
+      <if test="bytes != null" >
+        BYTES_ = #{bytes,jdbcType=LONGVARBINARY},
+      </if>
+    </set>
+    where ID_ = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.bigservice.activiti.pojo.ACT_GE_BYTEARRAY" >
+    update ACT_GE_BYTEARRAY
+    set REV_ = #{rev,jdbcType=INTEGER},
+      NAME_ = #{name,jdbcType=VARCHAR},
+      DEPLOYMENT_ID_ = #{deploymentId,jdbcType=VARCHAR},
+      GENERATED_ = #{generated,jdbcType=TINYINT},
+      BYTES_ = #{bytes,jdbcType=LONGVARBINARY}
+    where ID_ = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.bigservice.activiti.pojo.ACT_GE_BYTEARRAY" >
+    update ACT_GE_BYTEARRAY
+    set REV_ = #{rev,jdbcType=INTEGER},
+      NAME_ = #{name,jdbcType=VARCHAR},
+      DEPLOYMENT_ID_ = #{deploymentId,jdbcType=VARCHAR},
+      GENERATED_ = #{generated,jdbcType=TINYINT}
+    where ID_ = #{id,jdbcType=VARCHAR}
+  </update>
+
+  <select id="find_model_source" parameterType="String" resultMap="ResultMapWithBLOBs">
+    select * from ACT_GE_BYTEARRAY
+    where ID_ = #{id}
+  </select>
+
+</mapper>

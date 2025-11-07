@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<definitions expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef"
+             typeLanguage="http://www.w3.org/2001/XMLSchema" xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:flowable="http://flowable.org/bpmn"
+             xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <process id="process" isExecutable="true">
+        <startEvent id="_sid-5DA9BB11-5CCF-4CE9-9C67-3D5E6FD59C9C"/>
+        <userTask id="_sid-7D062FA3-AD86-4272-A1F4-2E873BA71D1A" name="健康监测">
+            <extensionElements>
+                <flowable:taskListener delegateExpression="${uiHandler}" event="create">
+                    <flowable:field name="service_name">
+                        <flowable:string><![CDATA[35]]></flowable:string>
+                    </flowable:field>
+                    <flowable:field name="output_var">
+                        <flowable:string><![CDATA[ui_var1]]></flowable:string>
+                    </flowable:field>
+                </flowable:taskListener>
+            </extensionElements>
+        </userTask>
+        <sequenceFlow id="_sid-DD4B898C-6A85-4DDA-844B-69F9588CC6B2"
+                      sourceRef="_sid-5DA9BB11-5CCF-4CE9-9C67-3D5E6FD59C9C"
+                      targetRef="sid-7D062FA3-AD86-4272-A1F4-2E873BA71D1A"/>
+        <userTask id="_sid-B6690B4C-24A6-4657-BA7D-933F12384A09" name="健康档案记录">
+            <extensionElements>
+                <flowable:taskListener delegateExpression="${uiHandler}" event="create">
+                    <flowable:field name="service_name">
+                        <flowable:string><![CDATA[41]]></flowable:string>
+                    </flowable:field>
+                    <flowable:field name="output_var">
+                        <flowable:string><![CDATA[ui_var2]]></flowable:string>
+                    </flowable:field>
+                </flowable:taskListener>
+            </extensionElements>
+        </userTask>
+        <sequenceFlow id="_sid-5CF9EDE2-A612-4389-8EBF-53D656E270E5"
+                      sourceRef="_sid-7D062FA3-AD86-4272-A1F4-2E873BA71D1A"
+                      targetRef="sid-B6690B4C-24A6-4657-BA7D-933F12384A09"/>
+        <endEvent id="_sid-FED8B2AF-EADA-41F9-8147-2D7D17934C48"/>
+        <sequenceFlow id="_sid-E143C179-53D4-4433-8959-B23E10C24BA5"
+                      sourceRef="_sid-B6690B4C-24A6-4657-BA7D-933F12384A09"
+                      targetRef="sid-FED8B2AF-EADA-41F9-8147-2D7D17934C48"/>
+    </process>
+    <bpmndi:BPMNDiagram id="BPMNDiagram_process">
+        <bpmndi:BPMNPlane bpmnElement="process" id="BPMNPlane_process">
+            <bpmndi:BPMNShape bpmnElement="_sid-5DA9BB11-5CCF-4CE9-9C67-3D5E6FD59C9C"
+                              id="BPMNShape_sid-5DA9BB11-5CCF-4CE9-9C67-3D5E6FD59C9C">
+                <omgdc:Bounds height="30.0" width="30.0" x="157.5" y="207.0"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape bpmnElement="_sid-7D062FA3-AD86-4272-A1F4-2E873BA71D1A"
+                              id="BPMNShape_sid-7D062FA3-AD86-4272-A1F4-2E873BA71D1A">
+                <omgdc:Bounds height="80.0" width="100.0" x="232.5" y="182.0"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape bpmnElement="_sid-B6690B4C-24A6-4657-BA7D-933F12384A09"
+                              id="BPMNShape_sid-B6690B4C-24A6-4657-BA7D-933F12384A09">
+                <omgdc:Bounds height="80.0" width="100.0" x="377.5" y="182.0"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape bpmnElement="_sid-FED8B2AF-EADA-41F9-8147-2D7D17934C48"
+                              id="BPMNShape_sid-FED8B2AF-EADA-41F9-8147-2D7D17934C48">
+                <omgdc:Bounds height="28.0" width="28.0" x="522.5" y="208.0"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNEdge bpmnElement="_sid-5CF9EDE2-A612-4389-8EBF-53D656E270E5"
+                             id="BPMNEdge_sid-5CF9EDE2-A612-4389-8EBF-53D656E270E5">
+                <omgdi:waypoint x="332.5" y="222.0"/>
+                <omgdi:waypoint x="377.5" y="222.0"/>
+            </bpmndi:BPMNEdge>
+            <bpmndi:BPMNEdge bpmnElement="_sid-E143C179-53D4-4433-8959-B23E10C24BA5"
+                             id="BPMNEdge_sid-E143C179-53D4-4433-8959-B23E10C24BA5">
+                <omgdi:waypoint x="477.5" y="222.0"/>
+                <omgdi:waypoint x="522.5" y="222.0"/>
+            </bpmndi:BPMNEdge>
+            <bpmndi:BPMNEdge bpmnElement="_sid-DD4B898C-6A85-4DDA-844B-69F9588CC6B2"
+                             id="BPMNEdge_sid-DD4B898C-6A85-4DDA-844B-69F9588CC6B2">
+                <omgdi:waypoint x="187.5" y="222.0"/>
+                <omgdi:waypoint x="232.5" y="222.0"/>
+            </bpmndi:BPMNEdge>
+        </bpmndi:BPMNPlane>
+    </bpmndi:BPMNDiagram>
+</definitions>

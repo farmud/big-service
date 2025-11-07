@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.dao.spMapper">
+    <resultMap id="BaseResultMap" type="com.example.demo.pojo.sp">
+        <id column="sp_id" property="spId" jdbcType="VARCHAR"/>
+        <result column="sp_name" property="spName" jdbcType="VARCHAR"/>
+        <result column="sp_func" property="spFunc" jdbcType="VARCHAR"/>
+        <result column="sp_field" property="spField" jdbcType="VARCHAR"/>
+        <result column="sp_process" property="spProcess" jdbcType="VARCHAR"/>
+        <result column="spt_id" property="sptId" jdbcType="INTEGER"/>
+        <result column="property_json" property="propertyJson" jdbcType="VARCHAR"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        sp_id, sp_name, sp_func, sp_field, sp_process, spt_id, property_json
+    </sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String">
+        select
+        <include refid="Base_Column_List"/>
+        from sp
+        where sp_id = #{spId,jdbcType=VARCHAR}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        delete
+        from sp
+        where sp_id = #{spId,jdbcType=VARCHAR}
+    </delete>
+    <insert id="insert" parameterType="com.example.demo.pojo.sp">
+        insert into sp (sp_id, sp_name, sp_func,
+                        sp_field,spt_id,property_json)
+        values (#{spId,jdbcType=VARCHAR}, #{spName,jdbcType=VARCHAR}, #{spFunc,jdbcType=VARCHAR},
+                #{spField,jdbcType=VARCHAR},#{sptId,jdbcType=INTEGER},#{propertyJson,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="com.example.demo.pojo.sp">
+        insert into sp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="spId != null">
+                sp_id,
+            </if>
+            <if test="spName != null">
+                sp_name,
+            </if>
+            <if test="spFunc != null">
+                sp_func,
+            </if>
+            <if test="spField != null">
+                sp_field,
+            </if>
+            <if test="spProcess != null">
+                sp_process,
+            </if>
+            <if test="sptId != null">
+                spt_id,
+            </if>
+            <if test="propertyJson != null">
+                property_json,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="spId != null">
+                 #{spId,jdbcType=VARCHAR},
+            </if>
+            <if test="spName != null">
+                #{spName,jdbcType=VARCHAR},
+            </if>
+            <if test="spFunc != null">
+               #{spFunc,jdbcType=VARCHAR},
+            </if>
+            <if test="spField != null">
+                #{spField,jdbcType=VARCHAR},
+            </if>
+            <if test="spProcess!=null">
+               #{spProcess,jdbcType=VARCHAR},
+            </if>
+            <if test="sptId != null">
+                #{sptId,jdbcType=INTEGER},
+            </if>
+            <if test="propertyJson != null">
+               #{propertyJson,jdbcType=VARCHAR}
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.example.demo.pojo.sp">
+        update sp
+        <set>
+            <if test="spName != null">
+                sp_name = #{spName,jdbcType=VARCHAR},
+            </if>
+            <if test="spFunc != null">
+                sp_func = #{spFunc,jdbcType=VARCHAR},
+            </if>
+            <if test="spField != null">
+                sp_field = #{spField,jdbcType=VARCHAR},
+            </if>
+            <if test="spProcess != null">
+                sp_process = #{spProcess,jdbcType=VARCHAR},
+            </if>
+            <if test="sptId != null">
+                #{sptId,jdbcType=INTEGER},
+            </if>
+            <if test="propertyJson != null">
+                #{propertyJson,jdbcType=VARCHAR}
+            </if>
+        </set>
+        where sp_id = #{spId,jdbcType=VARCHAR}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.example.demo.pojo.sp">
+        update sp
+        set sp_name  = #{spName,jdbcType=VARCHAR},
+            sp_func  = #{spFunc,jdbcType=VARCHAR},
+            sp_field = #{spField,jdbcType=VARCHAR},
+            spt_id = #{sptId,jdbcType=INTEGER},
+            property_json = #{propertyJson,jdbcType=VARCHAR}
+        where sp_id = #{spId,jdbcType=VARCHAR}
+    </update>
+
+    <select id="findsp" resultType="String">
+        select sp_name
+        from sp
+    </select>
+
+    <select id="findspbyid" resultType="String" parameterType="String">
+        select sp_id
+        from sp
+        where sp_id like '%${spid}%'
+    </select>
+
+    <select id="findspbyall" parameterType="com.example.demo.pojo.sp" resultMap="BaseResultMap">
+        select *
+        from sp
+        where case
+                  when (#{sp.spId}!='') and (#{sp.spName}!='') and (#{sp.spFunc}!='') then sp_id like '%${sp.spId}%' and
+                                                                                           sp_name like
+                                                                                           '%${sp.spName}%' and
+                                                                                           sp_func like '%${sp.spFunc}%'
+                  when (#{sp.spId} = '') and (#{sp.spName}!='') and (#{sp.spFunc}!='')
+                      then sp_name like '%${sp.spName}%' and sp_func like '%${sp.spFunc}%'
+                  when (#{sp.spId}!='') and (#{sp.spName} = '') and (#{sp.spFunc}!='')
+                      then sp_id like '%${sp.spId}%' and sp_func like '%${sp.spFunc}%'
+                  when (#{sp.spId}!='') and (#{sp.spName}!='') and (#{sp.spFunc} = '')
+                      then sp_id like '%${sp.spId}%' and sp_name like '%${sp.spName}%'
+                  when (#{sp.spId} = '') and (#{sp.spName} = '') and (#{sp.spFunc}!='')
+                      then sp_func like '%${sp.spFunc}%'
+                  when (#{sp.spId} = '') and (#{sp.spName}!='') and (#{sp.spFunc} = '')
+                      then sp_name like '%${sp.spName}%'
+                  when (#{sp.spId}!='') and (#{sp.spName} = '') and (#{sp.spFunc} = '') then sp_id like '%${sp.spId}%'
+                  when (#{sp.spId} = '') and (#{sp.spName} = '') and (#{sp.spFunc} = '') and (#{sp.spField}!='')
+                      then sp_id != ''
+                  when (#{sp.spId} = '') and (#{sp.spName} = '') and (#{sp.spFunc} = '') and (#{sp.spField} = '')
+                      then sp_id != ''
+                  end
+    </select>
+    <select id="findspbyspt" parameterType="com.example.demo.pojo.sp" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from sp
+        where spt_id= #{sptId,jdbcType=INTEGER}
+        <if test="spName !=null and spName!=''">
+            and spt_name LIKE CONCAT('%',#{spName},'%')
+        </if>
+        <if test="spFunc !=null and spFunc!=''">
+            and sp_func LIKE CONCAT('%',#{spFunc},'%')
+        </if>
+    </select>
+    <select id="findprocessbyall" parameterType="com.example.demo.pojo.sp" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from sp
+        where sp_process = '1'
+          and case
+                  when (#{sp.spId}!='') and (#{sp.spName}!='') and (#{sp.spFunc}!='') then sp_id like '${sp.spId}%' and
+                                                                                           sp_name like
+                                                                                           '%${sp.spName}%' and
+                                                                                           sp_func like '%${sp.spFunc}%'
+                  when (#{sp.spId} = '') and (#{sp.spName}!='') and (#{sp.spFunc}!='')
+                      then sp_name like '%${sp.spName}%' and sp_func like '%${sp.spFunc}%'
+                  when (#{sp.spId}!='') and (#{sp.spName} = '') and (#{sp.spFunc}!='')
+                      then sp_id like '${sp.spId}%' and sp_func like '%${sp.spFunc}%'
+                  when (#{sp.spId}!='') and (#{sp.spName}!='') and (#{sp.spFunc} = '')
+                      then sp_id like '${sp.spId}%' and sp_name like '%${sp.spName}%'
+                  when (#{sp.spId} = '') and (#{sp.spName} = '') and (#{sp.spFunc}!='')
+                      then sp_func like '%${sp.spFunc}%'
+                  when (#{sp.spId} = '') and (#{sp.spName}!='') and (#{sp.spFunc} = '')
+                      then sp_name like '%${sp.spName}%'
+                  when (#{sp.spId}!='') and (#{sp.spName} = '') and (#{sp.spFunc} = '') then sp_id like '${sp.spId}%'
+                  when (#{sp.spId} = '') and (#{sp.spName} = '') and (#{sp.spFunc} = '') then sp_id != ''
+            end
+    </select>
+
+    <select id="findspid" resultType="String" parameterType="String">
+        select distinct sp_id
+        from sp
+    </select>
+
+    <select id="findspname" resultType="String" parameterType="String">
+        select distinct sp_name
+        from sp
+    </select>
+
+    <select id="findspfunc" resultType="String" parameterType="String">
+        select distinct sp_func
+        from sp
+    </select>
+
+    <select id="findspfield" resultType="String" parameterType="String">
+        select distinct sp_field
+        from sp
+    </select>
+
+    <insert id="addsp" parameterType="com.example.demo.pojo.sp">
+        insert into sp
+        values (#{sp.spId}, #{sp.spName}, #{sp.spFunc}, #{sp.spField}, #{sp.spProcess}, #{sp.sptId}, #{sp.propertyJson})
+    </insert>
+
+    <delete id="delsp" parameterType="com.example.demo.pojo.sp">
+        delete
+        from sp
+        where sp_id = #{sp.spId}
+    </delete>
+
+    <update id="updatesp" parameterType="com.example.demo.pojo.sp_old">
+        update sp
+        set sp_id      = #{sp.spId},
+            sp_name    = #{sp.spName},
+            sp_func    = #{sp.spFunc},
+            sp_field   = #{sp.spField},
+            sp_process = #{sp.spProcess},
+            spt_id = #{sp.sptId},
+            property_json = #{sp.propertyJson}
+        where sp_id = #{sp.spIdOld}
+          and sp_name = #{sp.spNameOld}
+          and sp_func = #{sp.spFuncOld}
+    </update>
+
+</mapper>

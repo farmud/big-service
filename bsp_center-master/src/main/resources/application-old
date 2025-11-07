@@ -1,0 +1,54 @@
+server.port=8800
+
+# 连接zookeeper配置
+zookeeper_addr = 10.111.1.244:30021
+zookeeper_timeout = 10000
+zookeeper_user = admin
+zookeeper_password = admin
+zookeeper_root = /ios
+
+# 本机节点ID
+ios.id = center
+ios.ip = 127.0.0.1:${server.port}
+
+# 设置RestTemplate配置时间
+api.readTimeout = 10000
+api.connectTimeout = 10000
+
+# rabbitmq连接配置
+spring.rabbitmq.host = 10.111.1.244
+spring.rabbitmq.port = 30022
+spring.rabbitmq.username = guest
+spring.rabbitmq.password = guest
+
+# mq生产者配置
+# 设置confirm机制，确定消息到达
+spring.rabbitmq.publisher-confirm-type = correlated
+
+# mq消费者配置
+# 设置消费端手动 ack
+spring.rabbitmq.listener.simple.acknowledge-mode=manual
+# 消费者最小数量
+spring.rabbitmq.listener.simple.concurrency=1
+# 消费之最大数量
+spring.rabbitmq.listener.simple.max-concurrency=1
+#在单个请求中处理的消息个数，可以同时处理的最大消息数量(相当于basicQoS设置)
+spring.rabbitmq.listener.simple.prefetch=1
+
+## 配置mq中交换器、消息队列以及路由键名称
+#my.rabbitmq.exchange = wait
+#my.rabbitmq.solution.queue = solutionQueue
+#my.rabbitmq.exService.queue = exServiceQueue
+#my.rabbitmq.solution.routeKey = solution
+#my.rabbitmq.exService.routeKey = exService
+
+# 数据库配置
+spring.datasource.driverClassName=com.mysql.cj.jdbc.Driver
+spring.datasource.url=jdbc:mysql://10.111.1.244:30024/rp-sp?useSSL=false&useUnicode=true&characterEncoding=utf-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+spring.datasource.username=root
+spring.datasource.password=123456
+
+# MyBaits 配置信息
+# mybatis.type-aliases-package=
+
+require.module.addr = http://10.111.1.244:30026

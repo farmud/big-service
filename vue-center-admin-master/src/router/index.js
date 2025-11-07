@@ -1,0 +1,215 @@
+import Vue from 'vue'
+import Router from 'vue-router'
+
+Vue.use(Router)
+
+/* Layout */
+import Layout from '@/layout'
+import monitorRouter from './modules/monitor'
+import permissionRouter from './modules/permission'
+import requireRouter from './modules/require'
+import spRouter from './modules/service-pattern'
+import serviceManageRouter from './modules/service-mange'
+import serviceSolutionRouter from './modules/service-solution'
+import multiLayerRouter from './modules/multi-layer'
+
+import spNewRouter from '@/router/modules/newServicePattern'
+
+/**
+ * Note: sub-menu only appear when route children.length >= 1
+ * Detail see: https://panjiachen.github.io/vue-element-admin-site/guide/essentials/router-and-nav.html
+ *
+ * hidden: true                   if set true, item will not show in the sidebar(default is false)
+ * alwaysShow: true               if set true, will always show the root menu
+ *                                if not set alwaysShow, when item has more than one children route,
+ *                                it will becomes nested mode, otherwise not show the root menu
+ * redirect: noRedirect           if set noRedirect will no redirect in the breadcrumb
+ * name:'router-name'             the name is used by <keep-alive> (must set!!!)
+ * meta : {
+    title: 'title'               the name show in sidebar and breadcrumb (recommend set)
+    icon: 'svg-name'             the icon show in the sidebar
+    noCache: true                if set true, the page will no be cached(default is false)
+    affix: true                  if set true, the tag will affix in the tags-view
+    breadcrumb: false            if set false, the item will hidden in breadcrumb(default is true)
+    activeMenu: '/example/list'  if set path, the sidebar will highlight the path you set
+  }
+ */
+
+/**
+ * constantRoutes
+ * 所有角色都拥有的路由
+ */
+export const constantRoutes = [
+  // 节点管理相关路由
+  {
+    path: '/redirect',
+    component: Layout,
+    hidden: true,
+    children: [
+      {
+        path: '/redirect/:path*',
+        component: () => import('@/views/redirect/index')
+      }
+    ]
+  },
+  {
+    path: '/login',
+    component: () => import('@/views/login/index'),
+    hidden: true
+  },
+  {
+    path: '/auth-redirect',
+    component: () => import('@/views/login/auth-redirect'),
+    hidden: true
+  },
+  {
+    path: '/404',
+    component: () => import('@/views/error-page/404'),
+    hidden: true
+  },
+  {
+    path: '/401',
+    component: () => import('@/views/error-page/401'),
+    hidden: true
+  },
+  {
+    path: '/',
+    component: Layout,
+    redirect: '/dashboard',
+    children: [
+      {
+        path: 'dashboard',
+        component: () => import('@/views/dashboard/index'),
+        name: 'Dashboard',
+        meta: { title: '首页', icon: 'home', affix: true }
+        // 首页 , 平台资源综合看板
+      }
+    ]
+  },
+  {
+    path: '/node-info',
+    component: Layout,
+    name: 'NodeAdmin',
+    // redirect: '/node-info',
+    meta: { title: '节点管理', icon: 'form' },
+    children: [
+      {
+        path: 'node-info',
+        name: 'nodeInfo',
+        component: () => import('@/views/center-nodeAdmin/nodeInfo'),
+        meta: { title: '查看节点信息', icon: 'form' }
+      },
+      {
+        path: 'node-add',
+        name: 'nodeAdd',
+        component: () => import('@/views/center-nodeAdmin/nodeAdd'),
+        meta: { title: '增加节点', icon: 'form' }
+      },
+      {
+        path: 'node-update',
+        name: 'nodeUpdate',
+        hidden: true,
+        component: () => import('@/views/center-nodeAdmin/nodeUpdate'),
+        meta: { title: '修改节点', icon: 'form' }
+      }
+    ]
+  },
+  {
+    path: '/profile',
+    component: Layout,
+    redirect: '/profile/index',
+    hidden: true,
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/profile/index'),
+        name: 'Profile',
+        meta: { title: '个人中心', icon: 'user', noCache: true }
+      }
+    ]
+  }
+]
+
+/**
+ * asyncRoutes
+ * the routes that need to be dynamically loaded based on user roles
+ */
+export const asyncRoutes = [
+  // permissionRouter,
+  // monitorRouter,
+  serviceManageRouter,
+  {
+    path: '/service-pattern/TableMain',
+    component: Layout,
+    redirect: '/service-pattern/TableMain',
+    children: [
+      {
+        path: '/service-pattern/TableMain',
+        component: () => import('@/views/service-pattern/TableMain'),
+        name: 'sp',
+        meta: {
+          title: '服务模式维护', noCache: true, icon: 'form'
+        }// 服务模式维护, 服务模式管理
+      }
+    ]
+  },
+
+  // spNewRouter,
+  // spRouter,
+  requireRouter,
+  {
+    path: '/service-pattern/rpsp',
+    component: Layout,
+    redirect: '/service-pattern/rpsp',
+    children: [
+      {
+        path: '/service-pattern/rpsp',
+        component: () => import('@/views/service-pattern/rpsp'),
+        name: 'rpsp',
+        meta: {
+          title: '偶对表维护', noCache: true, icon: 'form'
+        }// 偶对表维护,偶对表管理
+      }
+    ]
+  },
+  {
+    path: '/service-solution/list-solution',
+    component: Layout,
+    redirect: '/service-solution/list-solution',
+    children: [
+      {
+        path: '/service-solution/list-solution',
+        component: () => import('@/views/service-solution/list-solution/index'),
+        name: 'list-solution',
+        meta: {
+          title: '查询服务方案', noCache: true, icon: 'lock'
+        }// 查询服务方案,服务方案管理
+      }
+    ]
+  },
+
+  // serviceSolutionRouter,
+  // multiLayerRouter,
+  // {
+  //   path: 'https://github.com/252956/vue-link-admin',
+  //   meta: { title: '外链', icon: 'link' }
+  // },
+  // 404 page must be placed at the end !!!
+  { path: '*', redirect: '/404', hidden: true }
+]
+
+const createRouter = () => new Router({
+  // mode: 'history', // require service support
+  scrollBehavior: () => ({ y: 0 }),
+  routes: constantRoutes
+})
+
+const router = createRouter()
+
+// Detail see: https://github.com/vuejs/vue-router/issues/1234#issuecomment-357941465
+export function resetRouter() {
+  const newRouter = createRouter()
+  router.matcher = newRouter.matcher // reset router
+}
+
+export default router

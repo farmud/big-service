@@ -1,0 +1,89 @@
+server:
+  port: 8800
+
+# 连接zookeeper配置
+#zookeeper:
+#  addr: bigservice.ices.net:30021
+#  timeout: 20000
+#  user: admin
+#  password: admin
+#  rootpath: /ios
+zookeeper:
+  addr: 127.0.0.1:2181
+  timeout: 20000
+  user: admin
+  password: admin
+  rootpath: /ios
+# 本机节点ID
+#ios:
+#  id: center
+#  ip: bigservice.ices.net:30195
+ios:
+  id: center
+  ip: 127.0.0.1:9095
+# 设置RestTemplate配置时间
+api:
+  readTimeout: 10000
+  connectTimeout: 10000
+
+# rabbitmq连接配置
+spring:
+  rabbitmq:
+#    host: bigservice.ices.net
+    host: 127.0.0.1
+    port: 5672
+    username: guest
+    password: guest
+    # mq生产者配置
+    # 设置confirm机制，确定消息到达
+    publisher-confirm-type: correlated
+    # mq消费者配置
+    # 设置消费端手动 ack
+    listener:
+      imple.acknowledge-mode: manual
+      # 消费者最小数量
+      simple:
+        concurrency: 1
+        # 消费之最大数量
+        max-concurrency: 1
+        #在单个请求中处理的消息个数，可以同时处理的最大消息数量(相当于basicQoS设置)
+        prefetch: 1
+
+  # 数据库配置
+#  datasource:
+#    primary:
+#      driverClassName: com.mysql.jdbc.Driver
+#      jdbc-url: jdbc:mysql://bigservice.ices.net:30024/rp-sp?useSSL=false&useUnicode=true&characterEncoding=utf-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+#      username: root
+#      password: 123456
+#    node:
+#      driverClassName: com.mysql.jdbc.Driver
+#      jdbc-url: jdbc:mysql://bigservice.ices.net:30024/node_admin?useSSL=false&useUnicode=true&characterEncoding=utf-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+#      username: root
+#      password: 123456
+  datasource:
+    primary:
+      driverClassName: com.mysql.cj.jdbc.Driver
+      jdbc-url: jdbc:mysql://127.0.0.1:3306/rp-sp?useSSL=false&useUnicode=true&characterEncoding=utf-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+      username: root
+      password: 123456
+    node:
+      driverClassName: com.mysql.cj.jdbc.Driver
+      jdbc-url: jdbc:mysql://127.0.0.1:3306/node_admin?useSSL=false&useUnicode=true&characterEncoding=utf-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+      username: root
+      password: 123456
+# MyBaits 配置信息
+# mybatis.type-aliases-package:
+
+module:
+  require:
+#    addr: http://bigservice.ices.net:30025
+    addr: http:/127.0.0.1:8083
+  sp:
+#    addr: http://bigservice.ices.net:30032
+    addr: http:/127.0.0.1:8088
+#  sp_algorithm:
+#    addr: http://bigservice.ices.net:30029
+  activiti.addr : http:/127.0.0.1:8089
+#  flowable.addr : http://bigservice.ices.net:30034
+  service.excute.addr : 127.0.0.1:8090

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="process" isExecutable="true">
+    <startEvent id="_start"></startEvent>
+    <sequenceFlow id="_start_sequenceFlow" sourceRef="_start" targetRef="_sid-3B61EEBC-3C2A-47AD-BD67-0345EA1AB4D101"></sequenceFlow>
+    <userTask id="_sid-3B61EEBC-3C2A-47AD-BD67-0345EA1AB4D101" name="保姆浏览" flowable:candidateGroups="老人">
+      <extensionElements>
+        <flowable:taskListener event="create" delegateExpression="${uiHandler}">
+          <flowable:field name="service_name">
+            <flowable:string><![CDATA[200_151]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="output_var">
+            <flowable:string><![CDATA[200_151_out]]></flowable:string>
+          </flowable:field>
+        </flowable:taskListener>
+      </extensionElements>
+    </userTask>
+    <sequenceFlow id="_sid-E9419C2A-924A-4DDA-B207-150C6B24708A01" sourceRef="_sid-3B61EEBC-3C2A-47AD-BD67-0345EA1AB4D101" targetRef="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6001"></sequenceFlow>
+    <userTask id="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6001" name="保姆预约">
+      <extensionElements>
+        <flowable:taskListener event="create" delegateExpression="${uiHandler}">
+          <flowable:field name="service_name">
+            <flowable:string><![CDATA[200_152]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="output_var">
+            <flowable:string><![CDATA[200_152_out]]></flowable:string>
+          </flowable:field>
+        </flowable:taskListener>
+      </extensionElements>
+    </userTask>
+    <sequenceFlow id="_sid-515C6537-5B71-4E4D-8392-5CFC0615C73E" sourceRef="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6001" targetRef="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6011"></sequenceFlow>
+    <userTask id="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6011" name="保姆费用支付">
+      <extensionElements>
+        <flowable:taskListener event="create" delegateExpression="${uiHandler}">
+          <flowable:field name="service_name">
+            <flowable:string><![CDATA[200_153]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="output_var">
+            <flowable:string><![CDATA[200_153_out]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="properties">
+            <flowable:string><![CDATA[serviceName,supplier,detail,price]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="serviceName">
+            <flowable:string><![CDATA[val:保姆服务]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="supplier">
+            <flowable:string><![CDATA[js:JSON.parse(param_200_152_out).psnName]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="detail">
+            <flowable:string><![CDATA[js:JSON.parse(param_200_152_out).psnTag]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="price">
+            <flowable:string><![CDATA[js:JSON.parse(param_200_152_out).fee]]></flowable:string>
+          </flowable:field>
+        </flowable:taskListener>
+      </extensionElements>
+    </userTask>
+    <sequenceFlow id="_sid-515C6537-5B71-4E4D-8392-5CFC0615C73F" sourceRef="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6011" targetRef="_sid-2334AB64-9571-49EC-9007-6B37F0BCD3F0"></sequenceFlow>
+    <userTask id="_sid-2334AB64-9571-49EC-9007-6B37F0BCD3F0" name="保姆评价">
+      <extensionElements>
+        <flowable:taskListener event="create" delegateExpression="${uiHandler}">
+          <flowable:field name="service_name">
+            <flowable:string><![CDATA[200_154]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="output_var">
+            <flowable:string><![CDATA[200_154_out]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="properties">
+            <flowable:string><![CDATA[serviceName,supplier,detail]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="serviceName">
+            <flowable:string><![CDATA[val:保姆服务]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="supplier">
+            <flowable:string><![CDATA[js:JSON.parse(param_200_152_out).psnName]]></flowable:string>
+          </flowable:field>
+          <flowable:field name="detail">
+            <flowable:string><![CDATA[js:JSON.parse(param_200_152_out).psnTag]]></flowable:string>
+          </flowable:field>
+        </flowable:taskListener>
+      </extensionElements>
+    </userTask>
+    <sequenceFlow id="_sid-E544476B-2623-4E2C-8BB9-BEAC0B965BFE" sourceRef="_sid-2334AB64-9571-49EC-9007-6B37F0BCD3F0" targetRef="_end"></sequenceFlow>
+    <endEvent id="_end"></endEvent>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_process">
+    <bpmndi:BPMNPlane bpmnElement="process" id="BPMNPlane_process">
+      <bpmndi:BPMNShape bpmnElement="_start" id="BPMNShape__start">
+        <omgdc:Bounds height="30.0" width="30.0" x="40.0" y="85.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_sid-3B61EEBC-3C2A-47AD-BD67-0345EA1AB4D101" id="BPMNShape__sid-3B61EEBC-3C2A-47AD-BD67-0345EA1AB4D101">
+        <omgdc:Bounds height="80.0" width="100.0" x="105.0" y="60.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6001" id="BPMNShape__sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6001">
+        <omgdc:Bounds height="80.0" width="100.0" x="255.0" y="60.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6011" id="BPMNShape__sid-5162DC9F-719B-4457-B3EA-8CC3317B6D6011">
+        <omgdc:Bounds height="80.0" width="100.0" x="420.0" y="60.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_sid-2334AB64-9571-49EC-9007-6B37F0BCD3F0" id="BPMNShape__sid-2334AB64-9571-49EC-9007-6B37F0BCD3F0">
+        <omgdc:Bounds height="80.0" width="100.0" x="555.0" y="60.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="_end" id="BPMNShape__end">
+        <omgdc:Bounds height="28.0" width="28.0" x="750.0" y="86.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="_sid-E544476B-2623-4E2C-8BB9-BEAC0B965BFE" id="BPMNEdge__sid-E544476B-2623-4E2C-8BB9-BEAC0B965BFE">
+        <omgdi:waypoint x="655.0" y="100.0"></omgdi:waypoint>
+        <omgdi:waypoint x="750.0" y="100.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_sid-E9419C2A-924A-4DDA-B207-150C6B24708A01" id="BPMNEdge__sid-E9419C2A-924A-4DDA-B207-150C6B24708A01">
+        <omgdi:waypoint x="205.0" y="100.0"></omgdi:waypoint>
+        <omgdi:waypoint x="255.0" y="100.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_sid-515C6537-5B71-4E4D-8392-5CFC0615C73E" id="BPMNEdge__sid-515C6537-5B71-4E4D-8392-5CFC0615C73E">
+        <omgdi:waypoint x="355.0" y="100.0"></omgdi:waypoint>
+        <omgdi:waypoint x="420.0" y="100.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_start_sequenceFlow" id="BPMNEdge__start_sequenceFlow">
+        <omgdi:waypoint x="70.0" y="100.0"></omgdi:waypoint>
+        <omgdi:waypoint x="105.0" y="100.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="_sid-515C6537-5B71-4E4D-8392-5CFC0615C73F" id="BPMNEdge__sid-515C6537-5B71-4E4D-8392-5CFC0615C73F">
+        <omgdi:waypoint x="520.0" y="100.0"></omgdi:waypoint>
+        <omgdi:waypoint x="555.0" y="100.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

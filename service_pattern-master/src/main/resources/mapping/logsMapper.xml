@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.dao.logsMapper" >
+  <resultMap id="BaseResultMap" type="com.example.demo.pojo.logs" >
+    <id column="id" property="id" jdbcType="VARCHAR" />
+    <result column="solutionid" property="solutionid" jdbcType="VARCHAR" />
+    <result column="runningtime" property="runningtime" jdbcType="REAL" />
+    <result column="age" property="age" jdbcType="REAL" />
+    <result column="temperature" property="temperature" jdbcType="REAL" />
+    <result column="sex" property="sex" jdbcType="VARCHAR" />
+    <result column="occupation" property="occupation" jdbcType="VARCHAR" />
+    <result column="education" property="education" jdbcType="VARCHAR" />
+    <result column="day" property="day" jdbcType="VARCHAR" />
+    <result column="holiday" property="holiday" jdbcType="VARCHAR" />
+    <result column="indoor" property="indoor" jdbcType="VARCHAR" />
+    <result column="weather" property="weather" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    id, solutionid, runningtime, age, temperature,
+    sex, occupation, education, day, holiday, indoor, weather
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String" >
+    select 
+    <include refid="Base_Column_List" />
+    from logs
+    where id = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String" >
+    delete from logs
+    where id = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.example.demo.pojo.logs" >
+    insert into logs (id, solutionid, runningtime, 
+      age, temperature, sex, occupation,
+      education, day, holiday, 
+      indoor, weather)
+    values (#{id,jdbcType=VARCHAR}, #{solutionid,jdbcType=VARCHAR}, #{runningtime,jdbcType=REAL}, 
+      #{age,jdbcType=REAL}, #{temperature,jdbcType=REAL}, #{sex,jdbcType=VARCHAR}, #{occupation,jdbcType=VARCHAR},
+      #{education,jdbcType=VARCHAR}, #{day,jdbcType=VARCHAR}, #{holiday,jdbcType=VARCHAR}, 
+      #{indoor,jdbcType=VARCHAR}, #{weather,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.example.demo.pojo.logs" >
+    insert into logs
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        id,
+      </if>
+      <if test="solutionid != null" >
+        solutionid,
+      </if>
+      <if test="runningtime != null" >
+        runningtime,
+      </if>
+      <if test="age != null" >
+        age,
+      </if>
+      <if test="temperature != null" >
+        temperature,
+      </if>
+      <if test="sex != null" >
+        sex,
+      </if>
+      <if test="occupation != null" >
+        occupation,
+      </if>
+      <if test="education != null" >
+        education,
+      </if>
+      <if test="day != null" >
+        day,
+      </if>
+      <if test="holiday != null" >
+        holiday,
+      </if>
+      <if test="indoor != null" >
+        indoor,
+      </if>
+      <if test="weather != null" >
+        weather,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="solutionid != null" >
+        #{solutionid,jdbcType=VARCHAR},
+      </if>
+      <if test="runningtime != null" >
+        #{runningtime,jdbcType=REAL},
+      </if>
+      <if test="age != null" >
+        #{age,jdbcType=REAL},
+      </if>
+      <if test="temperature != null" >
+        #{temperature,jdbcType=REAL},
+      </if>
+      <if test="sex != null" >
+        #{sex,jdbcType=VARCHAR},
+      </if>
+      <if test="occupation != null" >
+        #{occupation,jdbcType=VARCHAR},
+      </if>
+      <if test="education != null" >
+        #{education,jdbcType=VARCHAR},
+      </if>
+      <if test="day != null" >
+        #{day,jdbcType=VARCHAR},
+      </if>
+      <if test="holiday != null" >
+        #{holiday,jdbcType=VARCHAR},
+      </if>
+      <if test="indoor != null" >
+        #{indoor,jdbcType=VARCHAR},
+      </if>
+      <if test="weather != null" >
+        #{weather,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.example.demo.pojo.logs" >
+    update logs
+    <set >
+      <if test="solutionid != null" >
+        solutionid = #{solutionid,jdbcType=VARCHAR},
+      </if>
+      <if test="runningtime != null" >
+        runningtime = #{runningtime,jdbcType=REAL},
+      </if>
+      <if test="age != null" >
+        age = #{age,jdbcType=REAL},
+      </if>
+      <if test="temperature != null" >
+        temperature = #{temperature,jdbcType=REAL},
+      </if>
+      <if test="sex != null" >
+        sex = #{sex,jdbcType=VARCHAR},
+      </if>
+      <if test="occupation != null" >
+        occupation = #{occupation,jdbcType=VARCHAR},
+      </if>
+      <if test="education != null" >
+        education = #{education,jdbcType=VARCHAR},
+      </if>
+      <if test="day != null" >
+        day = #{day,jdbcType=VARCHAR},
+      </if>
+      <if test="holiday != null" >
+        holiday = #{holiday,jdbcType=VARCHAR},
+      </if>
+      <if test="indoor != null" >
+        indoor = #{indoor,jdbcType=VARCHAR},
+      </if>
+      <if test="weather != null" >
+        weather = #{weather,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.example.demo.pojo.logs" >
+    update logs
+    set solutionid = #{solutionid,jdbcType=VARCHAR},
+      runningtime = #{runningtime,jdbcType=REAL},
+      age = #{age,jdbcType=REAL},
+      temperature = #{temperature,jdbcType=REAL},
+      sex = #{sex,jdbcType=VARCHAR},
+      occupation = #{occupation,jdbcType=VARCHAR},
+      education = #{education,jdbcType=VARCHAR},
+      day = #{day,jdbcType=VARCHAR},
+      holiday = #{holiday,jdbcType=VARCHAR},
+      indoor = #{indoor,jdbcType=VARCHAR},
+      weather = #{weather,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=VARCHAR}
+  </update>
+
+  <select id="getAllLogs" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from logs
+  </select>
+
+</mapper>

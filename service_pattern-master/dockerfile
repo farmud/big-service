@@ -1,0 +1,5 @@
+FROM openjdk:8-jre
+WORKDIR /app
+COPY ./target/app.jar /app/sp.jar
+ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/app/sp.jar"]
+EXPOSE 8088

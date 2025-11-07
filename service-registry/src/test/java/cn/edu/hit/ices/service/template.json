@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "request_url": "http://${service_path}/make_random/${sessionId}",
+  "headers": {
+    "Accept":"application/json"
+  },
+  "query_params": {
+    "range_from": "${param_range_from}",
+    "range_to": "${param_range_to}"
+  },
+  "deserializer": "JSON",
+  "extract_path": "$.result"
+}

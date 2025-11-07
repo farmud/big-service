@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.dao.SPTPropertyMapper">
+    <resultMap id="BaseResultMap" type="com.example.demo.pojo.SPTProperty">
+        <id column="spt_property_id" property="id" jdbcType="INTEGER"/>
+        <result column="spt_property_name" property="name" jdbcType="VARCHAR"/>
+        <result column="positive" property="positive" jdbcType="BIT"/>
+        <result column="could_optimize" property="couldOptimize" jdbcType="BIT"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        spt_property_id
+        , spt_property_name, positive, could_optimize
+    </sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from spt_property
+        where spt_property_id = #{id,jdbcType=INTEGER}}
+    </select>
+    <select id="selectByQuery" resultMap="BaseResultMap" parameterType="com.example.demo.pojo.SPTProperty">
+        select
+        <include refid="Base_Column_List"/>
+        from spt_property
+        where spt_property_id = #{id,jdbcType=INTEGER} and spt_property_name = #{jdbcType} and positive = #{positive
+        and spt_property_name = #{jdbcType}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete
+        from spt_property
+        where spt_property_id = #{id,jdbcType=INTEGER}
+    </delete>
+    <insert id="insert" parameterType="com.example.demo.pojo.SPTProperty">
+        insert into spt_property (spt_property_id, spt_property_name, positive,
+                                  could_optimize)
+        values (#{id,jdbcType=INTEGER}, #{name,jdbcType=VARCHAR}, #{positive,jdbcType=BIT},
+                #{couldOptimize,jdbcType=BIT})
+    </insert>
+    <insert id="insertSelective" parameterType="com.example.demo.pojo.SPTProperty">
+        insert into spt_property
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null ">
+                spt_property_id,
+            </if>
+            <if test="name != null">
+                spt_property_name,
+            </if>
+            <if test="positive != null">
+                positive,
+            </if>
+            <if test="couldOptimize != null">
+                could_optimize,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="name != null">
+                #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="positive != null">
+                #{positive,jdbcType=BIT},
+            </if>
+            <if test="couldOptimize != null">
+                #{couldOptimize,jdbcType=BIT},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.example.demo.pojo.SPTProperty">
+        update spt_property
+        <set>
+            <if test="name != null">
+                spt_property_name = #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="positive != null">
+                positive = #{positive,jdbcType=BIT},
+            </if>
+            <if test="couldOptimize != null">
+                could_optimize = #{couldOptimize,jdbcType=BIT},
+            </if>
+        </set>
+        where spt_property_id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.example.demo.pojo.SPTProperty">
+        update spt_property
+        set spt_property_name = #{name,jdbcType=VARCHAR},
+            positive          = #{positive,jdbcType=BIT},
+            could_optimize    = #{couldOptimize,jdbcType=BIT}
+        where spt_property_id = #{id,jdbcType=INTEGER}
+    </update>
+    <select id="getAllProperties" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from spt_property
+    </select>
+    <select id="getPropertiesByQuery" resultMap="BaseResultMap" parameterType="com.example.demo.pojo.SPTProperty">
+        select
+        <include refid="Base_Column_List"/>
+        from spt_property
+        <if test="name != null and name!=''">
+            where spt_property_name LIKE CONCAT('%',#{name,jdbcType=VARCHAR},'%')
+        </if>
+    </select>
+</mapper>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.dao.serviceMapper">
+  <resultMap id="BaseResultMap" type="com.example.demo.pojo.service">
+    <result column="sname" jdbcType="VARCHAR" property="sname" />
+    <result column="field" jdbcType="VARCHAR" property="field" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.example.demo.pojo.service">
+    <result column="cons" jdbcType="LONGVARCHAR" property="cons" />
+  </resultMap>
+  <sql id="Blob_Column_List">
+    cons
+  </sql>
+  <insert id="insert" parameterType="com.example.demo.pojo.service">
+    insert into service (sname, field, cons
+      )
+    values (#{sname,jdbcType=VARCHAR}, #{field,jdbcType=VARCHAR}, #{cons,jdbcType=LONGVARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.example.demo.pojo.service">
+    insert into service
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="sname != null">
+        sname,
+      </if>
+      <if test="field != null">
+        field,
+      </if>
+      <if test="cons != null">
+        cons,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="sname != null">
+        #{sname,jdbcType=VARCHAR},
+      </if>
+      <if test="field != null">
+        #{field,jdbcType=VARCHAR},
+      </if>
+      <if test="cons != null">
+        #{cons,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+
+  <select id="selectservice" resultMap="ResultMapWithBLOBs" parameterType="com.example.demo.pojo.service" >
+    select *
+    from service
+    <where>
+      <if test="sname != null" >
+        sname = #{sname,jdbcType=VARCHAR}
+      </if>
+      <if test="field != null" >
+        and field = #{field,jdbcType=VARCHAR}
+      </if>
+      <if test="cons != null" >
+        and cons = #{cons,jdbcType=LONGVARCHAR},
+      </if>
+    </where>
+  </select>
+
+</mapper>

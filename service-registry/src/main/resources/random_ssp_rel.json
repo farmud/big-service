@@ -1,0 +1,68 @@
+[
+  {
+    "from": "extracted_1",
+    "to": "extracted_3",
+    "type": "功能覆盖",
+    "provider": "ICES"
+  },
+  {
+    "from": "extracted_1",
+    "to": "extracted_10",
+    "type": "功能覆盖",
+    "provider": "ICES"
+  },
+  {
+    "from": "extracted_2",
+    "to": "extracted_3",
+    "type": "功能覆盖",
+    "provider": "ICES"
+  },
+  {
+    "from": "extracted_2",
+    "to": "extracted_10",
+    "type": "功能覆盖",
+    "provider": "ICES"
+  },
+  {
+    "from": "extracted_11",
+    "to": "extracted_3",
+    "type": "功能覆盖",
+    "provider": "ICES"
+  },
+  {
+    "from": "extracted_11",
+    "to": "extracted_10",
+    "type": "功能覆盖",
+    "provider": "ICES"
+  },
+  {
+    "from": "extracted_8",
+    "to": "extracted_0",
+    "type": "功能覆盖",
+    "provider": "Google"
+  },
+  {
+    "from": "extracted_9",
+    "to": "extracted_0",
+    "type": "功能覆盖",
+    "provider": "Google"
+  },
+  {
+    "from": "extracted_6",
+    "to": "extracted_4",
+    "type": "功能覆盖",
+    "provider": "Alibaba"
+  },
+  {
+    "from": "extracted_6",
+    "to": "extracted_5",
+    "type": "功能覆盖",
+    "provider": "Alibaba"
+  },
+  {
+    "from": "extracted_6",
+    "to": "extracted_7",
+    "type": "功能覆盖",
+    "provider": "Alibaba"
+  }
+]

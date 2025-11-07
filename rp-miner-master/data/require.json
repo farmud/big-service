@@ -1,0 +1,261 @@
+[
+  {
+    "id": 0,
+    "goal": {
+      "goalId": 1,
+      "content": "老年人旅行",
+      "parentId": -1,
+      "requireId": 1,
+      "restricts": [
+      ],
+      "hasMatched": false,
+      "rpId": -1
+    },
+    "children": [
+
+      {
+        "id": 3,
+        "goal": {
+          "goalId": 3,
+          "content": "目的地",
+          "parentId": 1,
+          "requireId": 1,
+          "restricts": [
+            {
+              "goalId": 3,
+              "key": "服务提供者",
+              "valueType": "service-provider",
+              "minValue": 0.0,
+              "maxValue": 9999.0,
+              "unit": "0",
+              "value": "江边"
+            }
+          ],
+          "hasMatched": false,
+          "rpId": -1
+        },
+        "children": [
+          {
+            "id": 2,
+            "goal": {
+              "goalId": 4,
+              "content": "哈哈哈",
+              "parentId": 3,
+              "requireId": 1,
+              "restricts": [
+                {
+                  "goalId": 2,
+                  "key": "服务提供者",
+                  "valueType": "service-provider",
+                  "minValue": 0.0,
+                  "maxValue": 9999.0,
+                  "unit": "0",
+                  "value": "地铁"
+                },
+                {
+                  "goalId": 2,
+                  "key": "hahaha",
+                  "valueType": "service-provider",
+                  "minValue": 0.0,
+                  "maxValue": 9999.0,
+                  "unit": "0",
+                  "value": "地铁"
+                }
+              ],
+              "hasMatched": false,
+              "rpId": -1
+            },
+            "children": [
+            ]
+          }
+        ]
+      },
+       {
+        "id": 2,
+        "goal": {
+          "goalId": 2,
+          "content": "出行方式",
+          "parentId": 1,
+          "requireId": 1,
+          "restricts": [
+            {
+              "goalId": 2,
+              "key": "服务提供者",
+              "valueType": "service-provider",
+              "minValue": 0.0,
+              "maxValue": 9999.0,
+              "unit": "0",
+              "value": "地铁"
+            }
+          ],
+          "hasMatched": false,
+          "rpId": -1
+        },
+        "children": [
+        ]
+      }
+    ],
+    "requireInfo": {
+      "userId": "test_require1",
+      "requireId": 1,
+      "timestamp": "2019-11-09T14:29:15.000+0000",
+      "state": 2,
+      "serviceSchemeUrl": "http://flowable-linan.192.168.42.159.nip.io/flowable-explorer/modeler.html?modelId=1574600241.6305158"
+    }
+  },
+  {
+    "id": 0,
+    "goal": {
+      "goalId": 9,
+      "content": "治病",
+      "parentId": -1,
+      "requireId": 2,
+      "restricts": [
+      ],
+      "hasMatched": false,
+      "rpId": -1
+    },
+    "children": [
+      {
+        "id": 10,
+        "goal": {
+          "goalId": 10,
+          "content": "急救",
+          "parentId": 9,
+          "requireId": 2,
+          "restricts": [
+          ],
+          "hasMatched": false,
+          "rpId": -1
+        },
+        "children": [
+        ]
+      },
+      {
+        "id": 11,
+        "goal": {
+          "goalId": 11,
+          "content": "康复",
+          "parentId": 9,
+          "requireId": 2,
+          "restricts": [
+            {
+              "goalId": 11,
+              "key": "after",
+              "valueType": "after",
+              "minValue": 1.0,
+              "maxValue": 9999.0,
+              "unit": "10",
+              "value": "急救"
+            }
+          ],
+          "hasMatched": false,
+          "rpId": -1
+        },
+        "children": [
+          {
+            "id": 0,
+            "goal": {
+              "goalId": 12,
+              "content": "老年人旅行",
+              "parentId": -1,
+              "requireId": 1,
+              "restricts": [
+              ],
+              "hasMatched": false,
+              "rpId": -1
+            },
+            "children": [
+              {
+                "id": 2,
+                "goal": {
+                  "goalId": 13,
+                  "content": "出行方式",
+                  "parentId": 12,
+                  "requireId": 1,
+                  "restricts": [
+                    {
+                      "goalId": 2,
+                      "key": "服务提供者",
+                      "valueType": "service-provider",
+                      "minValue": 0.0,
+                      "maxValue": 9999.0,
+                      "unit": "0",
+                      "value": "地铁"
+                    }
+                  ],
+                  "hasMatched": false,
+                  "rpId": -1
+                },
+                "children": [
+                ]
+              },
+              {
+                "id": 3,
+                "goal": {
+                  "goalId": 14,
+                  "content": "目的地",
+                  "parentId": 12,
+                  "requireId": 1,
+                  "restricts": [
+                    {
+                      "goalId": 3,
+                      "key": "服务提供者",
+                      "valueType": "service-provider",
+                      "minValue": 0.0,
+                      "maxValue": 9999.0,
+                      "unit": "0",
+                      "value": "江边"
+                    }
+                  ],
+                  "hasMatched": false,
+                  "rpId": -1
+                },
+                "children": [
+                   {
+                    "id": 2,
+                    "goal": {
+                      "goalId": 15,
+                      "content": "哈哈哈",
+                      "parentId": 14,
+                      "requireId": 1,
+                      "restricts": [
+                        {
+                          "goalId": 2,
+                          "key": "服务提供者",
+                          "valueType": "service-provider",
+                          "minValue": 0.0,
+                          "maxValue": 9999.0,
+                          "unit": "0",
+                          "value": "地铁"
+                        }
+                      ],
+                      "hasMatched": false,
+                      "rpId": -1
+                    },
+                    "children": [
+                    ]
+                  }
+                ]
+              }
+            ],
+            "requireInfo": {
+              "userId": "test_require1",
+              "requireId": 1,
+              "timestamp": "2019-11-09T14:29:15.000+0000",
+              "state": 2,
+              "serviceSchemeUrl": "http://flowable-linan.192.168.42.159.nip.io/flowable-explorer/modeler.html?modelId=1574600241.6305158"
+            }
+          }
+        ]
+      }
+    ],
+    "requireInfo": {
+      "userId": "test_require1",
+      "requireId": 2,
+      "timestamp": "2019-11-10T04:30:34.000+0000",
+      "state": 1,
+      "serviceSchemeUrl": "http://flowable-linan.192.168.42.159.nip.io/flowable-explorer/modeler.html?modelId=1574596648.7302177"
+    }
+  }
+]

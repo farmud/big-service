@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/B
+PMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://
+www.activiti.org/processdef">
+    <process id="process" isExecutable="true">
+        <subProcess id="2020032521155501" name="2020032521155501">
+            <userTask id="sid-6FE94137-088D-4599-81FB-38B0FA7FA69C01" name="查看保姆列表_0" flowable:formKey="782d8c387cf83045157e29ac8900dfad_5"></userTask>
+            <userTask id="sid-FC650C6F-F371-4E9F-ACD5-309E659F91D901" name="查看保姆详情_0" flowable:formKey="782d8c387cf83045157e29ac8900dfad_6"></userTask>
+            <userTask id="sid-52BBED70-06D2-41AE-A78D-4240284701C301" name="查看保姆评价_0" flowable:formKey="782d8c387cf83045157e29ac8900dfad_7"></userTask>
+            <userTask id="sid-9A252D80-CDE4-492E-978F-8A3061CD4C5F01" name="保姆预约_0" flowable:formKey="782d8c387cf83045157e29ac8900dfad_8"></userTask>
+            <userTask id="sid-4231D004-0E98-4508-B60A-2726331C37B801" name="查看保姆订单_0" flowable:formKey="782d8c387cf83045157e29ac8900dfad_9"></userTask>
+            <userTask id="sid-31E64E12-BF2A-4F76-A60F-7077C97832A001" name="评价保姆_0" flowable:formKey="782d8c387cf83045157e29ac8900dfad_7"></userTask>
+            <sequenceFlow id="sid-F5BD383F-B41E-4CFE-85DD-8A8B3B62D3BF01" sourceRef="sid-6FE94137-088D-4599-81FB-38B0FA7FA69C01" targetRef="sid-FC650C6F-F371-4E9F-ACD5-309E659F91D901"></sequenceFlow>
+            <sequenceFlow id="sid-17D3D05C-DDF7-493E-9AF5-2306FD8E807901" sourceRef="sid-FC650C6F-F371-4E9F-ACD5-309E659F91D901" targetRef="sid-52BBED70-06D2-41AE-A78D-4240284701C301"></sequenceFlow>
+            <sequenceFlow id="sid-0B865E7C-CBB6-49B8-94CC-B5EB82F1840B01" sourceRef="sid-52BBED70-06D2-41AE-A78D-4240284701C301" targetRef="sid-9A252D80-CDE4-492E-978F-8A3061CD4C5F01"></sequenceFlow>
+            <sequenceFlow id="sid-86D91FAE-B198-45CE-86C3-6C90BCE9C52401" sourceRef="sid-9A252D80-CDE4-492E-978F-8A3061CD4C5F01" targetRef="sid-4231D004-0E98-4508-B60A-2726331C37B801"></sequenceFlow>
+            <sequenceFlow id="sid-798269D5-D047-4DBC-8EC5-86EF7EEEEBCF01" sourceRef="sid-4231D004-0E98-4508-B60A-2726331C37B801" targetRef="sid-31E64E12-BF2A-4F76-A60F-7077C97832A001"></sequenceFlow>
+            <sequenceFlow id="2020032521155501_to_2020032613561201" sourceRef="sid-31E64E12-BF2A-4F76-A60F-7077C97832A001" targetRef="sid-E5229101-9F22-4E9D-B6AD-9E1695A4490D01"></sequenceFlow>
+        </subProcess>
+        <subProcess id="2020032613561201" name="2020032613561201">
+            <userTask id="sid-E5229101-9F22-4E9D-B6AD-9E1695A4490D01" name="健康档案查询_1" flowable:formKey="789804397060e46a65b5f71d7f029566_170"></userTask>
+            <sequenceFlow id="2020032613561201_to_2020110918391101" sourceRef="sid-E5229101-9F22-4E9D-B6AD-9E1695A4490D01" targetRef="sid-D8252AF4-292E-4CC5-BF22-DDCD7F182EBF01"></sequenceFlow>
+        </subProcess>
+        <subProcess id="2020110918391101" name="2020110918391101">
+            <userTask id="sid-D8252AF4-292E-4CC5-BF22-DDCD7F182EBF01" name="家庭医生清单_2" flowable:formKey="782d8c387cf83045157e29ac8900dfad_105"></userTask>
+            <userTask id="sid-AFB32060-D496-431B-9470-EB57A85049AC01" name="家庭医生签约_2" flowable:formKey="782d8c387cf83045157e29ac8900dfad_164"></userTask>
+            <sequenceFlow id="sid-93F04270-B269-41F0-88DD-9C6E1D18937E01" sourceRef="sid-D8252AF4-292E-4CC5-BF22-DDCD7F182EBF01" targetRef="sid-AFB32060-D496-431B-9470-EB57A85049AC01"></sequenceFlow>
+            <sequenceFlow id="2020110918391101_to_2020110918354501" sourceRef="sid-AFB32060-D496-431B-9470-EB57A85049AC01" targetRef="sid-D5FD1F3B-EB5B-48AB-8255-3932CF43086701"></sequenceFlow>
+        </subProcess>
+        <subProcess id="2020110918354501" name="2020110918354501">
+            <userTask id="sid-D5FD1F3B-EB5B-48AB-8255-3932CF43086701" name="保姆护理工作记录_3" flowable:formKey="782d8c387cf83045157e29ac8900dfad_216"></userTask>
+            <userTask id="sid-54DAF6F2-A1A1-4925-BF63-875844091E7901" name="查看护理工作记录_3" flowable:formKey="782d8c387cf83045157e29ac8900dfad_215"></userTask>
+            <userTask id="sid-21232892-33A3-4872-9D06-2AAB4C991FD001" name="订餐_3" flowable:formKey="782d8c387cf83045157e29ac8900dfad_213"></userTask>
+            <sequenceFlow id="sid-DCDA767E-81FC-41F6-85F3-FF638907ABAD01" sourceRef="sid-D5FD1F3B-EB5B-48AB-8255-3932CF43086701" targetRef="sid-54DAF6F2-A1A1-4925-BF63-875844091E7901"></sequenceFlow>
+            <sequenceFlow id="sid-912324F0-870A-41D4-B818-FB9FE049BB2901" sourceRef="sid-54DAF6F2-A1A1-4925-BF63-875844091E7901" targetRef="sid-21232892-33A3-4872-9D06-2AAB4C991FD001"></sequenceFlow>
+            <sequenceFlow id="2020110918354501_to_parallelGateway_0" sourceRef="sid-21232892-33A3-4872-9D06-2AAB4C991FD001" targetRef="parallelGateway_0"></sequenceFlow>
+        </subProcess>
+        <parallelGateway id="parallelGateway_0"></parallelGateway>
+        <subProcess id="2020032521214601" name="2020032521214601">
+            <userTask id="sid-102CD6B2-792D-45C7-828A-7297EE67DAB501" name="健康商城_4" flowable:formKey="782d8c387cf83045157e29ac8900dfad_169"></userTask>
+            <sequenceFlow id="2020032521214601_to_parallelGateway_0_end" sourceRef="sid-102CD6B2-792D-45C7-828A-7297EE67DAB501" targetRef="parallelGateway_0_end"></sequenceFlow>
+        </subProcess>
+        <sequenceFlow id="parallelGateway_0_to_2020032521214601" sourceRef="parallelGateway_0" targetRef="sid-102CD6B2-792D-45C7-828A-7297EE67DAB501"></sequenceFlow>
+        <subProcess id="2020032521235401" name="2020032521235401">
+            <userTask id="sid-858A1E58-5961-4C63-819F-6E48E26CCB2401" name="家庭医生签约_5" flowable:formKey="782d8c387cf83045157e29ac8900dfad_164"></userTask>
+            <parallelGateway id="sid-FA85A1F0-709F-47AE-9A1D-B8EBA8FA7CE301"></parallelGateway>
+            <userTask id="sid-40B33296-5D10-42B5-952E-A6691AAE34A901" name="健康学院_5" flowable:formKey="782d8c387cf83045157e29ac8900dfad_168"></userTask>
+            <userTask id="sid-015C270A-889F-457F-912B-906B5405DFA501" name="健康指导_5" flowable:formKey="782d8c387cf83045157e29ac8900dfad_211"></userTask>
+            <userTask id="sid-72BDF92B-080E-4495-BC98-F4183CD2411201" name="健康周报_5" flowable:formKey="782d8c387cf83045157e29ac8900dfad_212"></userTask>
+            <parallelGateway id="sid-B6CF4C07-CB36-46C9-BCE4-580F7AD13F7301"></parallelGateway>
+            <sequenceFlow id="sid-E5946094-5431-4EF5-A617-4C5B708AF5B301" sourceRef="sid-FA85A1F0-709F-47AE-9A1D-B8EBA8FA7CE301" targetRef="sid-72BDF92B-080E-4495-BC98-F4183CD2411201"></sequenceFlow>
+            <sequenceFlow id="sid-4C218632-57D6-47AA-84A6-0787C2D9DB4201" sourceRef="sid-FA85A1F0-709F-47AE-9A1D-B8EBA8FA7CE301" targetRef="sid-015C270A-889F-457F-912B-906B5405DFA501"></sequenceFlow>
+            <sequenceFlow id="sid-9DDE16B6-8A43-4801-A17A-62AFFFEEE88801" sourceRef="sid-015C270A-889F-457F-912B-906B5405DFA501" targetRef="sid-B6CF4C07-CB36-46C9-BCE4-580F7AD13F7301"></sequenceFlow>
+            <sequenceFlow id="sid-C088A1CF-187F-4612-987A-D4A05A88B7E801" sourceRef="sid-72BDF92B-080E-4495-BC98-F4183CD2411201" targetRef="sid-B6CF4C07-CB36-46C9-BCE4-580F7AD13F7301"></sequenceFlow>
+            <sequenceFlow id="sid-986D1F5C-0EA4-4AD7-A391-DA4B512B9BDA01" sourceRef="sid-FA85A1F0-709F-47AE-9A1D-B8EBA8FA7CE301" targetRef="sid-40B33296-5D10-42B5-952E-A6691AAE34A901"></sequenceFlow>
+            <sequenceFlow id="sid-F030980C-8344-4F0B-8141-A7FEF781A50A01" sourceRef="sid-858A1E58-5961-4C63-819F-6E48E26CCB2401" targetRef="sid-FA85A1F0-709F-47AE-9A1D-B8EBA8FA7CE301"></sequenceFlow>
+            <sequenceFlow id="sid-ED360FA8-A045-414D-9AAA-04B9B196B32201" sourceRef="sid-40B33296-5D10-42B5-952E-A6691AAE34A901" targetRef="sid-B6CF4C07-CB36-46C9-BCE4-580F7AD13F7301"></sequenceFlow>
+            <sequenceFlow id="2020032521235401_to_parallelGateway_0_end" sourceRef="sid-B6CF4C07-CB36-46C9-BCE4-580F7AD13F7301" targetRef="parallelGateway_0_end"></sequenceFlow>
+        </subProcess>
+        <parallelGateway id="parallelGateway_0_end"></parallelGateway>
+        <startEvent id="start"></startEvent>
+        <endEvent id="end"></endEvent>
+        <sequenceFlow id="start_sequenceFlow" sourceRef="start" targetRef="sid-6FE94137-088D-4599-81FB-38B0FA7FA69C01"></sequenceFlow>
+        <sequenceFlow id="end_sequenceFlow" sourceRef="parallelGateway_0_end" targetRef="end"></sequenceFlow>
+        <sequenceFlow id="parallelGateway_0_to_2020032521235401" sourceRef="parallelGateway_0" targetRef="sid-858A1E58-5961-4C63-819F-6E48E26CCB2401"></sequenceFlow>
+    </process>
+    
+</definitions>

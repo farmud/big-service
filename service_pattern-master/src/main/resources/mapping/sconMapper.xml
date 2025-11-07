@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.dao.sconMapper" >
+  <resultMap id="BaseResultMap" type="com.example.demo.pojo.scon" >
+    <id column="name" property="name" jdbcType="VARCHAR" />
+    <id column="sid" property="sid" jdbcType="VARCHAR" />
+    <result column="target" property="target" jdbcType="REAL" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    name, sid, target
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="com.example.demo.pojo.sconKey" >
+    select 
+    <include refid="Base_Column_List" />
+    from scon
+    where name = #{name,jdbcType=VARCHAR}
+      and sid = #{sid,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="com.example.demo.pojo.sconKey" >
+    delete from scon
+    where name = #{name,jdbcType=VARCHAR}
+      and sid = #{sid,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.example.demo.pojo.scon" >
+    insert into scon (name, sid, target
+      )
+    values (#{name,jdbcType=VARCHAR}, #{sid,jdbcType=VARCHAR}, #{target,jdbcType=REAL}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.example.demo.pojo.scon" >
+    insert into scon
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="name != null" >
+        name,
+      </if>
+      <if test="sid != null" >
+        sid,
+      </if>
+      <if test="target != null" >
+        target,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="name != null" >
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="sid != null" >
+        #{sid,jdbcType=VARCHAR},
+      </if>
+      <if test="target != null" >
+        #{target,jdbcType=REAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.example.demo.pojo.scon" >
+    update scon
+    <set >
+      <if test="target != null" >
+        target = #{target,jdbcType=REAL},
+      </if>
+    </set>
+    where name = #{name,jdbcType=VARCHAR}
+      and sid = #{sid,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.example.demo.pojo.scon" >
+    update scon
+    set target = #{target,jdbcType=REAL}
+    where name = #{name,jdbcType=VARCHAR}
+      and sid = #{sid,jdbcType=VARCHAR}
+  </update>
+</mapper>
